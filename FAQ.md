@@ -23,11 +23,11 @@ Umgebungsvariablen](Docker). Für eine lokale Node.js-Installation ohne Docker:
 git clone https://github.com/coolstartnow/isms-builder.git
 cd isms-builder
 npm install
-cp .env.example .env
+cp .env.example .env     # JWT_SECRET auf einen langen Zufallswert setzen: openssl rand -hex 32
 npm start
 ```
 
-Login mit `admin@example.com` / `adminpass` — Passwort danach sofort ändern.
+Login mit `admin@example.com` / `adminpass` — Passwort danach sofort ändern. Mit `NODE_ENV=production` (im Docker-Image immer der Fall) startet der Server seit 1.80.1 nicht mit einem fehlenden, zu kurzen oder Platzhalter-`JWT_SECRET`.
 
 ### Warum sind die ISO-27001-Controls nicht enthalten?
 
@@ -38,15 +38,14 @@ Rechtstexten basieren. Details: [Architektur & Module](Architektur-und-Module).
 
 ### Wie gehe ich von Demo-Daten auf echten Produktivbetrieb über?
 
-Mit dem interaktiven Produktions-Vorbereitungstool statt einer Neuinstallation — es
-entfernt Demo-/Testinhalte modulweise (oder alle auf einmal), ohne bereits eingegebene
-echte Daten zu löschen, und legt vorher immer ein Backup an:
-
-```bash
-bash stop.sh
-node scripts/prepare-production.js
-bash start.sh
-```
+Gar nicht: **Demo und Produktiv werden nie vermischt.** Produktiv ist immer eine **frische
+Installation** — neue Instanz aufsetzen (`STORAGE_BACKEND=json` ist der empfohlene Standard),
+eigenen Administrator anlegen und eigene Secrets setzen. *Demo-Reset* und *Demo-Import*
+gehören zur Demo-Instanz und sind kein Backup-, Restore- oder Migrationswerkzeug;
+*Demo-Import* funktioniert nur mit `STORAGE_BACKEND=json`. Wer eine bestehende JSON-Instanz
+auf SQLite, MariaDB oder PostgreSQL umstellen will, nutzt `node tools/migrate-json-to-knex.js`
+(Schritte im Abschnitt „Umstellung“ der
+[`docs/ISMS-build-documentation.md`](https://github.com/coolstartnow/isms-builder/blob/main/docs/ISMS-build-documentation.md)).
 
 ### Wo finde ich Fehler-/Sicherheitsmeldungen?
 

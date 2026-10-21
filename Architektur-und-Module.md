@@ -8,19 +8,19 @@
 server/
   index.js          — Express-App-Setup, Router-Einbindung
   auth.js           — JWT-Auth, RBAC-Ränge, Session
-  routes/           — 17 Express-Route-Module (eines pro Domäne)
+  routes/           — 31 Express-Route-Module (eines pro Domäne)
   db/                — Datenspeicher (jsonStore / sqliteStore / orgSettingsStore / …)
   ai/                — Semantische Suche (embedder, embeddingStore, lexicalSearch)
   reports.js         — Report-Generierung
 ui/
   index.html         — SPA-Shell (Atlassian Dark Theme)
-  app.js             — sämtliche Render-Funktionen, ~6000 Zeilen Vanilla JS
+  app.js             — sämtliche Render-Funktionen, ~17.600 Zeilen Vanilla JS
   style.css          — CSS-Variablen, Dark Theme
 data/                — JSON-Dateien / SQLite-DB (gitignored)
 docs/
   ISMS-build-documentation.md  — vollständige Architektur-Referenz
   architecture/                — C4-Diagramme, Datenmodell, OpenAPI-3.0.3-Spezifikation
-tests/                — Jest + Supertest (176 Tests, --runInBand)
+tests/                — Jest + Supertest (900+ Tests, --runInBand)
 ```
 
 - **Auth**: JWT-Cookie (`sm_session`), bcrypt-Passwörter, TOTP-2FA (org-weit erzwingbar)
@@ -31,15 +31,16 @@ tests/                — Jest + Supertest (176 Tests, --runInBand)
   exportierbar
 
 Ausführlich: [`docs/architecture/`](https://github.com/coolstartnow/isms-builder/tree/main/docs/architecture)
-im Repo (C4-Diagramme, vollständiges Datenmodell, OpenAPI 3.0.3 mit 80+ Endpunkten).
+im Repo (C4-Diagramme, vollständiges Datenmodell, OpenAPI 3.0.3 mit 250 Operationen).
 
 ## Module im Überblick
 
 | Modul | Beschreibung | Standards |
 |---|---|---|
 | **Richtlinien-Management** | Template-CRUD, Versionierung, Lifecycle (Entwurf → Review → Genehmigt → Archiviert), Space-Hierarchie, Anhänge | ISO 27001 §5 |
-| **Statement of Applicability** | 313 Controls über 8 Frameworks, Inline-Bearbeitung, Gap-Analyse, Cross-Mapping | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
-| **Risikomanagement** | Risikoregister, Behandlungspläne, Auditor-Rolle | ISO 27001 §6.1 |
+| **Statement of Applicability** | 147 mitgelieferte Controls in 5 Frameworks (BSI IT-Grundschutz, EU NIS2, EUCS, EU AI Act, CRA) plus ISO 27001 / 9000 / 9001, die du selbst importierst (nicht mitgeliefert), Inline-Bearbeitung, Gap-Analyse, Cross-Mapping | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
+| **Maßnahmenregister** | Ein Register für Risiko-Behandlungen, Maßnahmen zu Feststellungen, Governance-Maßnahmen und TOMs — Verantwortlicher, Termin, Status, Nachweis; zuordenbar zu SoA-Controls, Feststellungen und Risiken; Übernahme früherer Daten beim Update | ISO 27001 §6.1.3 / DSGVO Art. 32 |
+| **Risikomanagement** | Risikoregister, Behandlungspläne (liegen im Maßnahmenregister), Auditor-Rolle | ISO 27001 §6.1 |
 | **Sicherheitsziele** | KPI-Tracking mit Fortschrittsbalken, Kalenderintegration | ISO 27001 §6.2 |
 | **DSGVO & Datenschutz** | VVT, AV-Verträge, DSFA, TOMs, DSAR-Queue, 72h-Timer, Löschprotokoll mit E-Mail-Alarmen | DSGVO Art. 13–35 |
 | **Asset-Management** | Asset-Register, editierbare Asset-Typen, Schutzziele (CIA + Authentizität) mit Abhängigkeits-Vererbung, Klassifizierungsstufen, EoL-Tracking | ISO 27001 A.5.9–5.12 |
@@ -48,15 +49,21 @@ im Repo (C4-Diagramme, vollständiges Datenmodell, OpenAPI 3.0.3 mit 80+ Endpunk
 | **Lieferanten-Management** | Lieferantenregister, Audit-Planung, Risikobewertung | ISO 27001 A.5.19–5.22 |
 | **Recht & Verträge** | Verträge, NDAs, Datenschutzerklärungen, Ablaufkalender | |
 | **Incident-Postfach** | CISO-Postfach + öffentliches Meldeformular (ohne Login) | NIS2 / BSI |
-| **Governance** | Management-Reviews, Maßnahmen-Tracking | ISO 27001 §9.3 |
+| **Governance** | Management-Reviews, Sitzungsprotokolle, Governance-Maßnahmen (im Maßnahmenregister geführt) | ISO 27001 §9.3 |
 | **Reports** | Compliance-Matrix (Control × Entität), Gap-Report, Review-Zyklen, CSV-Export | |
 | **Audit-Findings** | Finding-Register (IST→SOLL→Risiko→Empfehlung), Maßnahmenpläne, Schweregrad/Status, FIND-YYYY-NNNN-Referenz | ISO 27001 §9.2 |
+| **Audit-Verwaltung** | Audits mit Prüfpunkten, Feststellungen aus Abweichungen, Jahres-Auditprogramm (Quartalsplan, Genehmigung), Kalender und Dashboard, CSV/PDF-Export | ISO 27001 §9.2, ISO 19011 |
+| **Richtlinien-Bestätigungen** | Nachweisbare Verteilung von Richtlinien an Mitarbeitende und Bestätigung der Kenntnisnahme, zentraler Audit-Nachweis | ISO 27001 7.3, A.6.3 |
+| **NIS2** | Art.-21-Governance-Checkliste (30 Punkte) und Art.-23-Meldefristen mit automatischen Warnungen | NIS2 Art. 21 / 23 |
+| **Kalender** | Ein Kalender für Fristen aus allen Modulen: Maßnahmen, Risiko-Behandlungen, Audits, Reviews, Verträge, Schulungen | |
+| **Guidance** | Eingebautes Handbuch und Wissensbasis (Modul- und Rollenanleitungen, eigene Dokumente) mit Suche, in fünf Sprachen | |
+| **Mobile App (Android)** | Eigenständige Android-App, offline nutzbar, Abgleich mit dem Server über WLAN oder Datei: Sync-Konten mit Rechten je Modul, Einrichtung per QR-Code; nur mit `STORAGE_BACKEND=json`. Noch nicht öffentlich veröffentlicht: Wer sie vorab ausprobieren möchte, nimmt Kontakt über die [Projektseite](https://www.isms-builder.com/#contact) auf | |
 | **Traceability** | Jeder Datensatz verlinkt bidirektional zu SoA-Controls + Richtliniendokumenten | |
 | **Semantische Suche** | Lokale KI-Suche via Ollama (nomic-embed-text) mit Keyword-Fallback | |
 | **Multi-Entity** | Konzernstruktur-Baum, entitätsspezifische Anwendbarkeit für Controls und Richtlinien | |
-| **Mehrsprachige UI & Demodaten** | Vollständige UI und Demo-Inhalte in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL | |
+| **Mehrsprachige UI & Demodaten** | Vollständige UI, Demo-Inhalte und Modul-Dokumentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU | |
 
-Ausführliche Modul-Dokumentation je Bereich (DE/EN/FR/NL) liegt im Repo unter
+Ausführliche Modul-Dokumentation je Bereich (DE/EN/FR/NL/HU) liegt im Repo unter
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs).
 
 ## ⚠ Wichtig: ISO-Controls erfordern manuelle Installation

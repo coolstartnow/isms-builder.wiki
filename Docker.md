@@ -6,7 +6,7 @@
 
 Jedes Release wird als GitHub Package in der GitHub Container Registry veröffentlicht, für
 `linux/amd64` und `linux/arm64` — getaggt als `:latest` und `:<version>` (z. B.
-`:1.40.0`):
+`:1.80.1`):
 
 ```bash
 docker compose up -d
@@ -88,7 +88,7 @@ automatisch verkabelt, ohne manuelles Netzwerken oder Passwort-Copy-Paste.
 
 | Variable | Zweck |
 |---|---|
-| `JWT_SECRET` | *(erforderlich)* Secret für JWT-Signierung — 32+ Zufallszeichen verwenden |
+| `JWT_SECRET` | *(erforderlich)* Secret für JWT-Signierung — 32+ Zufallszeichen verwenden (`openssl rand -hex 32`). Im Container (`NODE_ENV=production`) startet der Server seit 1.80.1 nicht mit einem fehlenden, zu kurzen oder Platzhalter-Secret (z. B. `CHANGE_ME_…` aus `.env.docker`) |
 | `PORT` | HTTP/HTTPS-Port, Standard `3000` |
 | `STORAGE_BACKEND` | `json` (Standard), `sqlite`, `postgres`/`pg`, oder `mariadb` |
 | `DB_HOST` | Hostname des Datenbank-Containers — bei gemeinsamem Docker-Netzwerk einfach der `--name` |

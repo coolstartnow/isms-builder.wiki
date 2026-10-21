@@ -5,7 +5,7 @@
 ## The published image
 
 Every release is published as a GitHub Package in the GitHub Container Registry, for
-`linux/amd64` and `linux/arm64` — tagged `:latest` and `:<version>` (e.g. `:1.40.0`):
+`linux/amd64` and `linux/arm64` — tagged `:latest` and `:<version>` (e.g. `:1.80.1`):
 
 ```bash
 docker compose up -d
@@ -87,7 +87,7 @@ together automatically, no manual networking or password copy-pasting required.
 
 | Variable | Purpose |
 |---|---|
-| `JWT_SECRET` | *(required)* Secret for JWT signing — use 32+ random characters |
+| `JWT_SECRET` | *(required)* Secret for JWT signing — use 32+ random characters (`openssl rand -hex 32`). In the container (`NODE_ENV=production`) the server does not start with a missing, short or placeholder secret (e.g. `CHANGE_ME_…` from `.env.docker`) since 1.80.1 |
 | `PORT` | HTTP/HTTPS listen port, default `3000` |
 | `STORAGE_BACKEND` | `json` (default), `sqlite`, `postgres`/`pg`, or `mariadb` |
 | `DB_HOST` | Hostname of the database container — on a shared network, just its `--name` |

@@ -45,7 +45,7 @@ weil es ein getarntes kommerzielles Produkt ist.
 - [README](https://github.com/coolstartnow/isms-builder#readme) — Quick Start, vollständige
   Feature-Liste, Screenshots
 - [`docs/`](https://github.com/coolstartnow/isms-builder/tree/main/docs) — ausführliche
-  Modul-Dokumentation (DE/EN/FR/NL), Architektur-Referenz, OpenAPI-Spezifikation
+  Modul-Dokumentation (DE/EN/FR/NL/HU), Architektur-Referenz, OpenAPI-Spezifikation
 - [CONTRIBUTING.md](https://github.com/coolstartnow/isms-builder/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/coolstartnow/isms-builder/blob/main/SECURITY.md)
 - [Roadmap](https://github.com/coolstartnow/isms-builder#roadmap)

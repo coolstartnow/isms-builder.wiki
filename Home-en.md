@@ -44,7 +44,7 @@ commercial product in disguise.
 - [README](https://github.com/coolstartnow/isms-builder#readme) — Quick Start, full
   feature list, screenshots
 - [`docs/`](https://github.com/coolstartnow/isms-builder/tree/main/docs) — detailed module
-  documentation (DE/EN/FR/NL), architecture reference, OpenAPI spec
+  documentation (DE/EN/FR/NL/HU), architecture reference, OpenAPI spec
 - [CONTRIBUTING.md](https://github.com/coolstartnow/isms-builder/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/coolstartnow/isms-builder/blob/main/SECURITY.md)
 - [Roadmap](https://github.com/coolstartnow/isms-builder#roadmap)
