@@ -1,6 +1,6 @@
 # Docker: Image nutzen & Umgebungsvariablen
 
-*[🇬🇧 English version](Docker-en)*
+*🇩🇪 Deutsch · 🇬🇧 [English](Docker-en) · 🇫🇷 [Français](Docker-fr) · 🇳🇱 [Nederlands](Docker-nl) · 🇭🇺 [Magyar](Docker-hu) · 🇪🇪 [Eesti](Docker-et)*
 
 ## Das fertige Image
 

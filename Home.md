@@ -1,6 +1,6 @@
 # ISMS Builder — Wiki
 
-*[🇬🇧 English version](Home-en)*
+*🇩🇪 Deutsch · 🇬🇧 [English](Home-en) · 🇫🇷 [Français](Home-fr) · 🇳🇱 [Nederlands](Home-nl) · 🇭🇺 [Magyar](Home-hu) · 🇪🇪 [Eesti](Home-et)*
 
 **ISMS Builder** ist eine **selbst gehostete Web-Plattform** zur Verwaltung eines
 Informationssicherheits-Managementsystems (ISMS). Sie deckt den kompletten
@@ -39,13 +39,18 @@ weil es ein getarntes kommerzielles Produkt ist.
   über alle Module
 - **[FAQ](FAQ)** — häufige Fragen
 - **[Mitwirken](Mitwirken)** — wie man zum Projekt beiträgt
+- **[Vorschau: Neues in Version 1.84 (Beta)](Vorschau-1.84-Beta)** — Funktionen in der
+  Beta-Entwicklung, noch nicht veröffentlicht
+  (auch auf [Englisch](Preview-1.84-Beta-en), [Französisch](Preview-1.84-Beta-fr),
+  [Niederländisch](Preview-1.84-Beta-nl), [Ungarisch](Preview-1.84-Beta-hu) und
+  [Estnisch](Preview-1.84-Beta-et))
 
 ## Wichtige externe Links
 
 - [README](https://github.com/coolstartnow/isms-builder#readme) — Quick Start, vollständige
   Feature-Liste, Screenshots
 - [`docs/`](https://github.com/coolstartnow/isms-builder/tree/main/docs) — ausführliche
-  Modul-Dokumentation (DE/EN/FR/NL/HU), Architektur-Referenz, OpenAPI-Spezifikation
+  Modul-Dokumentation (DE/EN/FR/NL/HU; ET in der Beta), Architektur-Referenz, OpenAPI-Spezifikation
 - [CONTRIBUTING.md](https://github.com/coolstartnow/isms-builder/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/coolstartnow/isms-builder/blob/main/SECURITY.md)
 - [Roadmap](https://github.com/coolstartnow/isms-builder#roadmap)

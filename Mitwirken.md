@@ -1,6 +1,6 @@
 # Mitwirken
 
-*[🇬🇧 English version](Contributing-en)*
+*🇩🇪 Deutsch · 🇬🇧 [English](Contributing-en) · 🇫🇷 [Français](Contributing-fr) · 🇳🇱 [Nederlands](Contributing-nl) · 🇭🇺 [Magyar](Contributing-hu) · 🇪🇪 [Eesti](Contributing-et)*
 
 Beiträge sind sehr willkommen! Die vollständige Referenz ist
 [CONTRIBUTING.md](https://github.com/coolstartnow/isms-builder/blob/main/CONTRIBUTING.md)

@@ -1,6 +1,6 @@
 # Docker: Using the image & environment variables
 
-*[🇩🇪 Deutsche Version](Docker)*
+*🇩🇪 [Deutsch](Docker) · 🇬🇧 English · 🇫🇷 [Français](Docker-fr) · 🇳🇱 [Nederlands](Docker-nl) · 🇭🇺 [Magyar](Docker-hu) · 🇪🇪 [Eesti](Docker-et)*
 
 ## The published image
 

@@ -1,6 +1,6 @@
 # FAQ
 
-*[🇬🇧 English version](FAQ-en)*
+*🇩🇪 Deutsch · 🇬🇧 [English](FAQ-en) · 🇫🇷 [Français](FAQ-fr) · 🇳🇱 [Nederlands](FAQ-nl) · 🇭🇺 [Magyar](FAQ-hu) · 🇪🇪 [Eesti](FAQ-et)*
 
 ### Ist ISMS Builder ein gehosteter Dienst?
 

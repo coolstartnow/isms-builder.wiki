@@ -1,6 +1,6 @@
 # Architektur & Module
 
-*[🇬🇧 English version](Architecture-and-Modules-en)*
+*🇩🇪 Deutsch · 🇬🇧 [English](Architecture-and-Modules-en) · 🇫🇷 [Français](Architecture-and-Modules-fr) · 🇳🇱 [Nederlands](Architecture-and-Modules-nl) · 🇭🇺 [Magyar](Architecture-and-Modules-hu) · 🇪🇪 [Eesti](Architecture-and-Modules-et)*
 
 ## Code-Struktur
 
@@ -61,7 +61,7 @@ im Repo (C4-Diagramme, vollständiges Datenmodell, OpenAPI 3.0.3 mit 250 Operati
 | **Traceability** | Jeder Datensatz verlinkt bidirektional zu SoA-Controls + Richtliniendokumenten | |
 | **Semantische Suche** | Lokale KI-Suche via Ollama (nomic-embed-text) mit Keyword-Fallback | |
 | **Multi-Entity** | Konzernstruktur-Baum, entitätsspezifische Anwendbarkeit für Controls und Richtlinien | |
-| **Mehrsprachige UI & Demodaten** | Vollständige UI, Demo-Inhalte und Modul-Dokumentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU | |
+| **Mehrsprachige UI & Demodaten** | Vollständige UI, Demo-Inhalte und Modul-Dokumentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU · 🇪🇪 ET (in der Beta) | |
 
 Ausführliche Modul-Dokumentation je Bereich (DE/EN/FR/NL/HU) liegt im Repo unter
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs).

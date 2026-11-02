@@ -1,6 +1,6 @@
 # Architecture & Modules
 
-*[🇩🇪 Deutsche Version](Architektur-und-Module)*
+*🇩🇪 [Deutsch](Architektur-und-Module) · 🇬🇧 English · 🇫🇷 [Français](Architecture-and-Modules-fr) · 🇳🇱 [Nederlands](Architecture-and-Modules-nl) · 🇭🇺 [Magyar](Architecture-and-Modules-hu) · 🇪🇪 [Eesti](Architecture-and-Modules-et)*
 
 ## Code structure
 
@@ -62,7 +62,7 @@ operations).
 | **Traceability** | Every record links to SoA controls + policy documents — bidirectional | |
 | **Semantic Search** | Local AI search via Ollama (nomic-embed-text) with keyword fallback | |
 | **Multi-Entity** | Corporate structure tree, per-entity applicability for controls and policies | |
-| **Multilingual UI & Demo Data** | Full UI, demo content and module documentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU | |
+| **Multilingual UI & Demo Data** | Full UI, demo content and module documentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU · 🇪🇪 ET (in beta) | |
 
 Detailed module documentation per area (DE/EN/FR/NL/HU) lives in the repo under
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs).
