@@ -93,3 +93,13 @@ EU NIS2, EUCS, EU AI Act und CRA — basierend auf öffentlich verfügbarer EU-G
 und deutschen Bundespublikationen, vollständig vorinstalliert. Mit 1.85 (Beta) kommen weitere Kataloge aus öffentlichen Quellen als
 abschaltbare Pakete dazu (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight,
 NIS2-Durchführungsverordnung, HU MK 7/2024), jeweils mit Quelle und Lizenz.
+
+### Mitgelieferte Kataloge: Quellen und Lizenzen (1.85, Beta)
+
+Jeder Katalog nennt in der SoA Quelle, Fassung, Lizenz und Namensnennung. Kurz:
+
+- **NIST CSF 2.0** — Republished courtesy of the National Institute of Standards and Technology (NIST CSWP 29); Querverweise zu ISO 27001 sind Kennungen von NIST, kein ISO-Text
+- **HIPAA Security Rule** — 45 CFR §§ 164.308–164.316 wie im Code of Federal Regulations veröffentlicht (US-Bundesrecht); keine amtliche Fassung
+- **AU ISM / Essential Eight** — © Commonwealth of Australia (Australian Signals Directorate), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); das Staatswappen ist ausgenommen
+- **NIS2-Durchführungsverordnung (EU) 2024/2690** — © Europäische Union, [EUR-Lex](https://eur-lex.europa.eu), Weiterverwendung nach Beschluss 2011/833/EU; verbindlich ist nur das Amtsblatt
+- **HU MK 7/2024** — ungarische Rechtsnorm, nicht urheberrechtlich geschützt; verbindlich ist nur die Fassung im Magyar Közlöny; englische Kurztitel sind unsere eigene Übersetzung

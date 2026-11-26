@@ -93,3 +93,13 @@ Act, and CRA — based on publicly available EU legislation and German federal
 publications, fully pre-installed. With 1.85 (beta), further catalogues from public sources are shipped
 as optional packs (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight, NIS2 Implementing
 Regulation, HU MK 7/2024), each with its source and licence.
+
+### Built-in catalogues: sources and licences (1.85, beta)
+
+Each catalogue shows its source, version, licence and attribution in the SoA. In short:
+
+- **NIST CSF 2.0** — republished courtesy of the National Institute of Standards and Technology (NIST CSWP 29); informative references to ISO 27001 are NIST identifiers, no ISO text
+- **HIPAA Security Rule** — 45 CFR §§ 164.308–164.316 as published in the Code of Federal Regulations (U.S. federal regulation); not an official version
+- **AU ISM / Essential Eight** — © Commonwealth of Australia (Australian Signals Directorate), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the Coat of Arms is excluded
+- **NIS2 Implementing Regulation (EU) 2024/2690** — © European Union, [EUR-Lex](https://eur-lex.europa.eu), reuse under Commission Decision 2011/833/EU; only the Official Journal is authentic
+- **HU MK 7/2024** — Hungarian legal norm, not protected by copyright; only the Magyar Közlöny version is authentic; English short titles are our own translation

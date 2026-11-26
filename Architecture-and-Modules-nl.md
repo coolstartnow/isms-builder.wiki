@@ -97,3 +97,13 @@ publicaties, volledig voorgeïnstalleerd.
 Met 1.85 (bèta) komen extra catalogi uit openbare bronnen als optionele pakketten (NIST CSF 2.0,
 HIPAA Security Rule, AU ISM / Essential Eight, NIS2-uitvoeringsverordening, HU MK 7/2024), elk met
 bron en licentie.
+
+### Meegeleverde catalogi: bronnen en licenties (1.85, bèta)
+
+Elke catalogus toont in de SoA bron, versie, licentie en naamsvermelding. Kort:
+
+- **NIST CSF 2.0** — republished courtesy of the National Institute of Standards and Technology (NIST CSWP 29); kruisverwijzingen naar ISO 27001 zijn NIST-nummers, geen ISO-tekst
+- **HIPAA Security Rule** — 45 CFR §§ 164.308–164.316 zoals gepubliceerd in de Code of Federal Regulations (Amerikaanse federale regelgeving); geen officiële versie
+- **AU ISM / Essential Eight** — © Commonwealth of Australia (Australian Signals Directorate), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); het staatswapen is uitgezonderd
+- **NIS2-uitvoeringsverordening (EU) 2024/2690** — © Europese Unie, [EUR-Lex](https://eur-lex.europa.eu), hergebruik volgens Besluit 2011/833/EU; alleen het Publicatieblad is authentiek
+- **HU MK 7/2024** — Hongaarse rechtsnorm, niet auteursrechtelijk beschermd; alleen de versie in de Magyar Közlöny is authentiek; Engelse korte titels zijn onze eigen vertaling

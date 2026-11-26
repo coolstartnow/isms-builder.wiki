@@ -94,3 +94,13 @@ tehisintellekti määrus ja CRA — need põhinevad avalikult kättesaadaval ELi
 liidu avaldistel ning on täielikult eelinstallitud. Versiooniga 1.85 (beeta) lisanduvad avalikest allikatest pärit kataloogid
 valikuliste pakettidena (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight,
 NIS2 rakendusmäärus, HU MK 7/2024), igaüks koos allika ja litsentsiga.
+
+### Kaasas olevad kataloogid: allikad ja litsentsid (1.85, beeta)
+
+Iga kataloog näitab SoA-s allikat, versiooni, litsentsi ja viidet autorile. Lühidalt:
+
+- **NIST CSF 2.0** — avaldatud National Institute of Standards and Technology loal (NIST CSWP 29); ristviited ISO 27001-le on NISTi tunnused, ISO teksti pole
+- **HIPAA Security Rule** — 45 CFR §§ 164.308–164.316 Code of Federal Regulationsis avaldatud kujul (USA föderaalõigus); ei ole ametlik versioon
+- **AU ISM / Essential Eight** — © Commonwealth of Australia (Australian Signals Directorate), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); vapp on välja arvatud
+- **NIS2 rakendusmäärus (EL) 2024/2690** — © Euroopa Liit, [EUR-Lex](https://eur-lex.europa.eu), taaskasutus komisjoni otsuse 2011/833/EL alusel; autentne on ainult Euroopa Liidu Teataja
+- **HU MK 7/2024** — Ungari õigusakt, autoriõigusega kaitsmata; autentne on ainult Magyar Közlönys avaldatud versioon; ingliskeelsed lühipealkirjad on meie tõlge

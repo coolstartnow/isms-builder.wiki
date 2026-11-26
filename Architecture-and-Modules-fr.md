@@ -95,3 +95,13 @@ européen sur l'IA et CRA — fondés sur la législation de l'UE accessible au 
 publications fédérales allemandes, entièrement préinstallés. Avec la 1.85 (bêta), d'autres catalogues issus de sources publiques sont
 fournis comme paquets facultatifs (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight,
 règlement d'exécution NIS2, HU MK 7/2024), chacun avec sa source et sa licence.
+
+### Catalogues fournis : sources et licences (1.85, bêta)
+
+Chaque catalogue indique dans la DdA sa source, sa version, sa licence et l’attribution. En bref :
+
+- **NIST CSF 2.0** — republié avec l’autorisation du National Institute of Standards and Technology (NIST CSWP 29) ; les renvois vers ISO 27001 sont des identifiants du NIST, sans texte ISO
+- **HIPAA Security Rule** — 45 CFR §§ 164.308–164.316 tel que publié dans le Code of Federal Regulations (réglementation fédérale américaine) ; pas une version officielle
+- **AU ISM / Essential Eight** — © Commonwealth of Australia (Australian Signals Directorate), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ; les armoiries sont exclues
+- **Règlement d’exécution (UE) 2024/2690 (NIS2)** — © Union européenne, [EUR-Lex](https://eur-lex.europa.eu), réutilisation selon la décision 2011/833/UE ; seul le Journal officiel fait foi
+- **HU MK 7/2024** — norme juridique hongroise, non protégée par le droit d’auteur ; seule la version du Magyar Közlöny fait foi ; titres courts anglais traduits par nos soins

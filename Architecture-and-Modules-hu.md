@@ -96,3 +96,13 @@ előkészíteni, majd futtatni: `bash scripts/import-iso-controls.sh path/to/iso
 előre telepítve. Az 1.85-tel (béta) további, nyilvános forrásokból származó katalógusok
 érkeznek opcionális csomagként (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight,
 NIS2 végrehajtási rendelet, HU MK 7/2024), mindegyik forrással és licenccel.
+
+### Mellékelt katalógusok: források és licencek (1.85, béta)
+
+Minden katalógus a SoA-ban feltünteti a forrást, a változatot, a licencet és a forrásmegjelölést. Röviden:
+
+- **NIST CSF 2.0** — a National Institute of Standards and Technology engedélyével újraközölve (NIST CSWP 29); az ISO 27001-re mutató hivatkozások NIST-azonosítók, ISO-szöveg nélkül
+- **HIPAA Security Rule** — 45 CFR §§ 164.308–164.316 a Code of Federal Regulationsben közzétett formában (amerikai szövetségi jog); nem hivatalos változat
+- **AU ISM / Essential Eight** — © Commonwealth of Australia (Australian Signals Directorate), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); a címer kivételt képez
+- **(EU) 2024/2690 NIS2 végrehajtási rendelet** — © Európai Unió, [EUR-Lex](https://eur-lex.europa.eu), továbbfelhasználás a 2011/833/EU határozat szerint; csak a Hivatalos Lap hiteles
+- **HU MK 7/2024** — magyar jogszabály, nem áll szerzői jogi védelem alatt; csak a Magyar Közlönyben megjelent szöveg hiteles; az angol rövid címek saját fordítások
