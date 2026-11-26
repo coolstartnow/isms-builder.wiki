@@ -47,7 +47,7 @@ hoidlas kausta [`docs/architecture/`](https://github.com/coolstartnow/isms-build
 | Moodul | Kirjeldus | Standardid |
 |---|---|---|
 | **Poliitikate haldus** | Mallide CRUD, versioonihaldus, elutsükkel (mustand → ülevaatus → kinnitatud → arhiveeritud), ruumihierarhia, manused | ISO 27001 §5 |
-| **Kohaldatavuse deklaratsioon (SoA)** | 147 sisseehitatud meedet 5 raamistikus (BSI IT-Grundschutz, ELi NIS2, EUCS, ELi tehisintellekti määrus, CRA) ning ISO 27001 / 9000 / 9001 meetmed, mille impordite ise (neid ei levitata kunagi), muutmine otse tabelis, lünkade analüüs, ristkaardistus | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
+| **Kohaldatavuse deklaratsioon (SoA)** | 147 sisseehitatud meedet 5 raamistikus (BSI IT-Grundschutz, ELi NIS2, EUCS, ELi tehisintellekti määrus, CRA) ning ISO 27001 / 9000 / 9001 meetmed, mille impordite ise (neid ei levitata kunagi); versiooniga 1.85 (beeta) kuus lisakataloogi 1988 meetmega — kokku 15 raamistikku ja üle 2100 kaasas oleva meetme; muutmine otse tabelis, lünkade analüüs, ristkaardistus | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
 | **Abinõude register** | Üks register riskikäsitluste, leidudest tulenevate tegevuste, juhtimisabinõude ja TOM-ide jaoks — vastutaja, tähtaeg, olek, tõend; seotav SoA meetmete, leidude ja riskidega; varasemad andmed võetakse uuendamisel üle | ISO 27001 §6.1.3 / GDPR art 32 |
 | **Riskijuhtimine** | Riskiregister, käsitluskavad (peetakse abinõude registris), audiitori roll | ISO 27001 §6.1 |
 | **Turvaeesmärgid** | KPI-de jälgimine edenemisribadega, kalendriintegratsioon | ISO 27001 §6.2 |

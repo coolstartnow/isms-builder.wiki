@@ -45,7 +45,7 @@ operations).
 | Module | Description | Standards |
 |---|---|---|
 | **Policy Management** | Template CRUD, versioning, lifecycle (draft → review → approved → archived), space hierarchy, attachments | ISO 27001 §5 |
-| **Statement of Applicability** | 147 built-in controls across 5 frameworks (BSI IT-Grundschutz, EU NIS2, EUCS, EU AI Act, CRA) plus ISO 27001 / 9000 / 9001 controls you import yourself (never shipped), inline editing, gap analysis, cross-mapping | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
+| **Statement of Applicability** | 147 built-in controls across 5 frameworks (BSI IT-Grundschutz, EU NIS2, EUCS, EU AI Act, CRA) plus ISO 27001 / 9000 / 9001 controls you import yourself (never shipped); with 1.85 (beta) six more catalogues with 1,988 controls — 15 frameworks and over 2,100 shipped controls in total; inline editing, gap analysis, cross-mapping | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
 | **Measures Register** | One register for risk treatments, finding actions, governance measures and TOMs — responsible person, due date, status, evidence; assignable to SoA controls, findings and risks; earlier data is taken over on update | ISO 27001 §6.1.3 / GDPR Art. 32 |
 | **Risk Management** | Risk register, treatment plans (kept in the measures register), auditor role | ISO 27001 §6.1 |
 | **Security Goals** | KPI tracking with progress bars, calendar integration | ISO 27001 §6.2 |

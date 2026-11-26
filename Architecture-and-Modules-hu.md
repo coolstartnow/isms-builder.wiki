@@ -49,7 +49,7 @@ mappát.
 | Modul | Leírás | Szabványok |
 |---|---|---|
 | **Szabályzatkezelés** | Sablonok CRUD-ja, verziókezelés, életciklus (tervezet → felülvizsgálat → jóváhagyott → archivált), tárhierarchia, mellékletek | ISO 27001 §5 |
-| **Alkalmazhatósági nyilatkozat (SoA)** | 147 beépített intézkedés 5 keretrendszerben (BSI IT-Grundschutz, EU NIS2, EUCS, EU MI-rendelet, CRA), továbbá az Ön által importált ISO 27001 / 9000 / 9001 intézkedések (soha nem mellékeljük), közvetlen szerkesztés, hiányelemzés, keresztleképezés | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
+| **Alkalmazhatósági nyilatkozat (SoA)** | 147 beépített intézkedés 5 keretrendszerben (BSI IT-Grundschutz, EU NIS2, EUCS, EU MI-rendelet, CRA), továbbá az Ön által importált ISO 27001 / 9000 / 9001 intézkedések (soha nem mellékeljük); az 1.85-tel (béta) hat további katalógus 1988 intézkedéssel — összesen 15 keretrendszer és több mint 2100 mellékelt intézkedés; közvetlen szerkesztés, hiányelemzés, keresztleképezés | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
 | **Intézkedésnyilvántartás** | Egyetlen nyilvántartás a kockázatkezelésekhez, a megállapítások nyomán hozott lépésekhez, az irányítási intézkedésekhez és a TOM-okhoz — felelős, határidő, állapot, bizonyíték; hozzárendelhető SoA-intézkedésekhez, megállapításokhoz és kockázatokhoz; a korábbi adatok frissítéskor átvételre kerülnek | ISO 27001 §6.1.3 / GDPR 32. cikk |
 | **Kockázatkezelés** | Kockázatnyilvántartás, kezelési tervek (az intézkedésnyilvántartásban vezetve), auditori szerepkör | ISO 27001 §6.1 |
 | **Biztonsági célok** | KPI-követés haladási sávokkal, naptárintegráció | ISO 27001 §6.2 |

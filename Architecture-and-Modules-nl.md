@@ -48,7 +48,7 @@ in de repository voor C4-diagrammen, het volledige gegevensmodel en de OpenAPI 3
 | Module | Beschrijving | Normen |
 |---|---|---|
 | **Beleidsbeheer** | CRUD van sjablonen, versiebeheer, levenscyclus (concept → beoordeling → goedgekeurd → gearchiveerd), ruimtehiërarchie, bijlagen | ISO 27001 §5 |
-| **Verklaring van toepasselijkheid (SoA)** | 147 ingebouwde maatregelen in 5 kaders (BSI IT-Grundschutz, EU NIS2, EUCS, EU-AI-verordening, CRA) plus ISO 27001 / 9000 / 9001-maatregelen die u zelf importeert (nooit meegeleverd), direct bewerken, gap-analyse, kruisverwijzingen | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
+| **Verklaring van toepasselijkheid (SoA)** | 147 ingebouwde maatregelen in 5 kaders (BSI IT-Grundschutz, EU NIS2, EUCS, EU-AI-verordening, CRA) plus ISO 27001 / 9000 / 9001-maatregelen die u zelf importeert (nooit meegeleverd); met 1.85 (bèta) zes extra catalogi met 1.988 maatregelen — in totaal 15 kaders en meer dan 2.100 meegeleverde maatregelen; direct bewerken, gap-analyse, kruisverwijzingen | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
 | **Maatregelenregister** | Eén register voor risicobehandelingen, acties naar aanleiding van bevindingen, governancemaatregelen en TOMs — verantwoordelijke, einddatum, status, bewijs; toewijsbaar aan SoA-maatregelen, bevindingen en risico's; eerdere gegevens worden bij een update overgenomen | ISO 27001 §6.1.3 / AVG art. 32 |
 | **Risicomanagement** | Risicoregister, behandelplannen (bewaard in het maatregelenregister), auditorrol | ISO 27001 §6.1 |
 | **Beveiligingsdoelen** | KPI-bewaking met voortgangsbalken, kalenderintegratie | ISO 27001 §6.2 |

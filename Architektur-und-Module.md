@@ -45,7 +45,7 @@ im Repo (C4-Diagramme, vollständiges Datenmodell, OpenAPI 3.0.3 mit rund 300 Op
 | Modul | Beschreibung | Standards |
 |---|---|---|
 | **Richtlinien-Management** | Template-CRUD, Versionierung, Lifecycle (Entwurf → Review → Genehmigt → Archiviert), Space-Hierarchie, Anhänge | ISO 27001 §5 |
-| **Statement of Applicability** | 147 mitgelieferte Controls in 5 Frameworks (BSI IT-Grundschutz, EU NIS2, EUCS, EU AI Act, CRA) plus ISO 27001 / 9000 / 9001, die du selbst importierst (nicht mitgeliefert), Inline-Bearbeitung, Gap-Analyse, Cross-Mapping | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
+| **Statement of Applicability** | 147 mitgelieferte Controls in 5 Frameworks (BSI IT-Grundschutz, EU NIS2, EUCS, EU AI Act, CRA) plus ISO 27001 / 9000 / 9001, die du selbst importierst (nicht mitgeliefert); mit 1.85 (Beta) sechs weitere Kataloge mit 1.988 Controls — insgesamt 15 Frameworks und über 2.100 mitgelieferte Controls; Inline-Bearbeitung, Gap-Analyse, Cross-Mapping | ISO 27001 A / BSI / NIS2 / EUCS / EUAI / ISO 9001 / CRA |
 | **Maßnahmenregister** | Ein Register für Risiko-Behandlungen, Maßnahmen zu Feststellungen, Governance-Maßnahmen und TOMs — Verantwortlicher, Termin, Status, Nachweis; zuordenbar zu SoA-Controls, Feststellungen und Risiken; Übernahme früherer Daten beim Update | ISO 27001 §6.1.3 / DSGVO Art. 32 |
 | **Risikomanagement** | Risikoregister, Behandlungspläne (liegen im Maßnahmenregister), Auditor-Rolle | ISO 27001 §6.1 |
 | **Sicherheitsziele** | KPI-Tracking mit Fortschrittsbalken, Kalenderintegration | ISO 27001 §6.2 |
