@@ -102,6 +102,13 @@ az SSL-t, a fordított proxy megbízhatóságát, az SMTP-t, a 2FA-t és még so
 [`.env.example`](https://github.com/coolstartnow/isms-builder/blob/main/.env.example) fájlban
 található.
 
+### Újdonság az 1.85-ben (béta)
+
+Új, opcionális változók: `AI_PROVIDER`, `NETBOX_TOKEN`, `AUDIT_HMAC_KEY` / `AUDIT_HMAC_KEY_FILE`
+(a bizonyítékvédelem kulcsa az adatkönyvtáron kívül), `AUDIT_LOG_MAX`,
+`API_TOKEN_RATE_PER_MIN`. **Tartsa meg az adatkötetet** PostgreSQL vagy MariaDB esetén is: az API-tokenek,
+a webhookok, az embléma, a szinkronfiókok és a munkamenetek mindig a `DATA_DIR` könyvtárban vannak.
+
 ## Hogyan jön létre az adatbázisséma?
 
 Sem a `postgres:17`, sem a `mariadb:11` nem tud semmit erről a projektről — általános, üres

@@ -2,15 +2,20 @@
 
 *🇩🇪 [Deutsch](Home) · 🇬🇧 [English](Home-en) · 🇫🇷 [Français](Home-fr) · 🇳🇱 Nederlands · 🇭🇺 [Magyar](Home-hu) · 🇪🇪 [Eesti](Home-et)*
 
-**ISMS Builder** is een **zelf te hosten webplatform** voor het beheren van een
-informatiebeveiligingsmanagementsysteem (ISMS). Het dekt de volledige nalevingscyclus — van het
-opstellen van beleid tot auditbewijs — voor ISO 27001:2022, NIS2, AVG, BSI IT-Grundschutz en andere
-kaders.
+**ISMS Builder** is een **zelf te hosten GRC-platform** (governance, risk & compliance) met een
+informatiebeveiligingsmanagementsysteem (ISMS) als kern. Het dekt de volledige nalevingscyclus — van
+beleid, risico's, assets, leveranciers, audits en incidenten tot auditbewijs — voor ISO 27001:2022,
+NIS2, AVG, BSI IT-Grundschutz, ISO 22301 en andere kaders zoals NIST CSF 2.0 en de HIPAA Security
+Rule (met 1.85, in bèta), met kruisverwijzingen ertussen.
 
 **Geen cloud. Geen SaaS-kosten. Uw gegevens blijven op uw eigen server.**
 
-> Ontworpen voor mkb, IT-teams en consultants die een echt ISMS-hulpmiddel nodig hebben zonder
+> Ontworpen voor mkb, IT-teams en consultants die een echt GRC-/ISMS-hulpmiddel nodig hebben zonder
 > leverancierscontract van vijf cijfers.
+
+> **Met 1.85 (bèta):** single sign-on en LDAP, API-tokens en webhooks, NetBox-synchronisatie, een
+> te kiezen lokale AI-interface, een auditlog dat manipulatie detecteert en nieuwe control-catalogi —
+> zie **[Voorproefje 1.85](Preview-1.85-Beta-nl)**.
 
 ## Beoogd gebruik en reikwijdte
 
@@ -39,15 +44,16 @@ product zou zijn.
   module
 - **[FAQ](FAQ-nl)** — veelgestelde vragen
 - **[Bijdragen](Contributing-nl)** — hoe u aan het project kunt bijdragen
-- **[Voorproefje: nieuw in versie 1.84 (bèta)](Preview-1.84-Beta-nl)** — functies in
+- **[Voorproefje: nieuw in versie 1.85 (bèta)](Preview-1.85-Beta-nl)** — functies in
   bètaontwikkeling, nog niet gepubliceerd
+- **[Nieuw in versie 1.84](Preview-1.84-Beta-nl)** — gepubliceerd op 15 november 2026
 
 ## Belangrijke externe links
 
 - [README](https://github.com/coolstartnow/isms-builder#readme) — snelstart, volledige
   functielijst, schermafbeeldingen
 - [`docs/`](https://github.com/coolstartnow/isms-builder/tree/main/docs) — uitgebreide
-  moduledocumentatie (DE/EN/FR/NL/HU; Ests in de bèta), architectuurreferentie, OpenAPI-specificatie
+  moduledocumentatie (DE/EN/FR/NL/HU/ET), architectuurreferentie, OpenAPI-specificatie
 - [CONTRIBUTING.md](https://github.com/coolstartnow/isms-builder/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/coolstartnow/isms-builder/blob/main/SECURITY.md)
 - [Roadmap](https://github.com/coolstartnow/isms-builder#roadmap)

@@ -8,6 +8,26 @@ Ei. ISMS Builder on ainult ise majutatav — ei mingit pilve, ei mingeid SaaS-ta
 hallatavat teenust. Kasutuselevõtt, TLS, turvaseadistus, varukoopiad, uuendused ja juurdepääsu haldus
 on teie teha. Kogu kasutusotstarbe ja ulatuse leiate [avalehelt](Home-et).
 
+### Kas ISMS Builder on GRC-tööriist?
+
+Jah. Lisaks ISMS-i tuumale (poliitikad, SoA, riskid, varad, meetmed) katab see juhtimise
+(juhtkonna ülevaatused, poliitikate kinnitused, auditiprogrammid), riskid (riskiregister, BIA,
+tarnijad) ja vastavuse (mitu raamistikku ristviidetega, GDPR, NIS2 teavitustähtajad, auditi
+tõendid). Versioon 1.85 (beeta) lisab NIST CSF 2.0, HIPAA Security Rule'i ja manipuleerimist
+tuvastava auditilogi.
+
+### Kas ISMS Builder toetab mitut klienti (multi-tenant)?
+
+Praegu mitte. Üks paigaldus teenindab üht organisatsiooni; kontserni struktuuri (emaettevõte ja
+tütarettevõtted) kajastavad *Üksused*. Mitu organisatsiooni — näiteks nõustaja kliendid —
+töötavad eraldi eksemplarides, nt igaüks oma andmekataloogiga Dockeri konteineris.
+
+### Kas saan töötada võrguühenduseta, nt reisil?
+
+Jah, Androidi rakendusega: see töötab võrguühenduseta ja sünkroonib serveriga WiFi või failipaki
+kaudu (mobiilne sünkroonimine, nõuab `STORAGE_BACKEND=json`). Rakendus pole veel avalikult
+avaldatud.
+
 ### Kas ISMS Builder asendab sertifitseerimist või õigusnõu?
 
 Ei. Tööriist aitab korraldada ja tõendada tööd ISO 27001, NIS2, GDPR-i ja BSI IT-Grundschutzi

@@ -8,6 +8,26 @@ Nee. ISMS Builder is uitsluitend zelf te hosten — geen cloud, geen SaaS-kosten
 dienst. Uitrol, TLS, beveiligingsversterking, back-ups, updates en toegangsbeheer liggen bij u. Zie
 [Home](Home-nl) voor het volledige beoogde gebruik en de reikwijdte.
 
+### Is ISMS Builder een GRC-tool?
+
+Ja. Naast de ISMS-kern (beleid, VvT/SoA, risico's, assets, maatregelen) dekt het governance
+(directiebeoordelingen, beleidsbevestigingen, auditprogramma's), risico (risicoregister, BIA,
+leveranciers) en compliance (meerdere kaders met kruisverwijzingen, AVG, NIS2-meldtermijnen,
+auditbewijs). Met 1.85 (bèta) komen NIST CSF 2.0, de HIPAA Security Rule en een auditlog dat
+manipulatie detecteert erbij.
+
+### Is ISMS Builder multi-tenant?
+
+Op dit moment niet. Eén installatie bedient één organisatie; een concernstructuur (holding en
+dochters) wordt met *Entiteiten* weergegeven. Meerdere organisaties — bijvoorbeeld de klanten van
+een consultant — draaien in aparte instanties, bijv. elk een Docker-container met een eigen
+gegevensmap.
+
+### Kan ik offline werken, bijv. onderweg?
+
+Ja, met de Android-app: die werkt offline en synchroniseert via wifi of een bestandsbundel met de
+server (mobiele sync, vereist `STORAGE_BACKEND=json`). De app is nog niet openbaar uitgebracht.
+
 ### Vervangt ISMS Builder een certificering of juridisch advies?
 
 Nee. Het hulpmiddel helpt het werk richting ISO 27001, NIS2, AVG en BSI IT-Grundschutz te

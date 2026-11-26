@@ -102,6 +102,13 @@ understands (including SSL, reverse-proxy trust, SMTP, 2FA, and more) lives in
 [`.env.example`](https://github.com/coolstartnow/isms-builder/blob/main/.env.example) in
 the repository.
 
+### Coming with 1.85 (beta)
+
+New, optional variables: `AI_PROVIDER`, `NETBOX_TOKEN`, `AUDIT_HMAC_KEY` / `AUDIT_HMAC_KEY_FILE`
+(evidence protection key outside the data directory), `AUDIT_LOG_MAX`,
+`API_TOKEN_RATE_PER_MIN`. **Keep the data volume** also with PostgreSQL or MariaDB: API tokens,
+webhooks, logo, sync accounts and sessions are always stored in `DATA_DIR`.
+
 ## How does the database schema get created?
 
 Neither `postgres:17` nor `mariadb:11` knows anything about this project — they're

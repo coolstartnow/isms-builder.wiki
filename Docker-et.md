@@ -98,6 +98,13 @@ Täielik, ristviidetega loend **kõigist** keskkonnamuutujatest, mida see projek
 pöördvahendaja usaldus, SMTP, 2FA jm), asub hoidlas failis
 [`.env.example`](https://github.com/coolstartnow/isms-builder/blob/main/.env.example).
 
+### Uus versioonis 1.85 (beeta)
+
+Uued valikulised muutujad: `AI_PROVIDER`, `NETBOX_TOKEN`, `AUDIT_HMAC_KEY` / `AUDIT_HMAC_KEY_FILE`
+(tõendikaitse võti väljaspool andmekataloogi), `AUDIT_LOG_MAX`,
+`API_TOKEN_RATE_PER_MIN`. **Säilitage andmeköide** ka PostgreSQLi või MariaDB korral: API-tõendid,
+veebikonksud, logo, sünkroonimiskontod ja seansid on alati kaustas `DATA_DIR`.
+
 ## Kuidas andmebaasi skeem luuakse?
 
 Ei `postgres:17` ega `mariadb:11` tea sellest projektist midagi — need on üldised, tühjad

@@ -8,19 +8,24 @@
 server/
   index.js          — Express app setup, router mounts
   auth.js           — JWT auth, RBAC ranks, session
-  routes/            — 31 Express route modules (one per domain)
+  routes/            — 39 Express route modules (one per domain)
   db/                 — Data stores (jsonStore / sqliteStore / orgSettingsStore / …)
-  ai/                 — Semantic search (embedder, embeddingStore, lexicalSearch)
+  ai/                 — AI client (Ollama or OpenAI-compatible), semantic search, drafts
+  sso/                — OpenID Connect and LDAP sign-in (1.85, beta)
+  api/                — API tokens and webhooks (1.85, beta)
+  audit/              — evidence protection: audit chain, seals, verification (1.85, beta)
+  integrations/       — NetBox asset sync (1.85, beta)
+  catalogs/           — built-in control catalogues as JSON packs (1.85, beta)
   reports.js          — Report generation logic
 ui/
   index.html          — SPA shell (Atlassian Dark Theme)
-  app.js              — all render functions, ~17,600 lines vanilla JS
+  app.js              — all render functions, ~20,600 lines vanilla JS
   style.css           — CSS variables, dark theme
 data/                 — JSON files / SQLite DB (gitignored)
 docs/
   ISMS-build-documentation.md  — full architecture reference
   architecture/                — C4 diagrams, data model, OpenAPI 3.0.3 spec
-tests/                 — Jest + Supertest (900+ tests, --runInBand)
+tests/                 — Jest + Supertest + headless Chrome (about 2,150 tests in 180 suites)
 ```
 
 - **Authentification :** cookie JWT (`sm_session`), mots de passe bcrypt, 2FA TOTP (imposable à
@@ -31,10 +36,12 @@ tests/                 — Jest + Supertest (900+ tests, --runInBand)
   disponible en repli
 - **Journal d'audit :** chaque action de création, modification, suppression et connexion est
   enregistrée, filtrable et exportable
+- **Nouveau avec la 1.85 (bêta) :** authentification unique (OIDC) et LDAP/AD, IA via Ollama ou un
+  serveur compatible OpenAI, journal d'audit en option sous forme de chaîne HMAC détectant les manipulations
 
 Voir [`docs/architecture/`](https://github.com/coolstartnow/isms-builder/tree/main/docs/architecture)
 dans le dépôt pour les diagrammes C4, le modèle de données complet et la spécification OpenAPI
-3.0.3 (250 opérations).
+3.0.3 (environ 300 opérations).
 
 ## Aperçu des modules
 
@@ -64,7 +71,12 @@ dans le dépôt pour les diagrammes C4, le modèle de données complet et la sp�
 | **Traçabilité** | Chaque enregistrement est lié aux mesures du SoA et aux documents de politique — dans les deux sens | |
 | **Recherche sémantique** | Recherche par IA locale via Ollama (nomic-embed-text) avec repli sur les mots-clés | |
 | **Multi-entités** | Arborescence de la structure du groupe, applicabilité par entité pour les mesures et les politiques | |
-| **Interface multilingue et données de démonstration** | Interface complète, contenus de démonstration et documentation des modules en 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU · 🇪🇪 ET (en bêta) | |
+| **Interface multilingue et données de démonstration** | Interface complète, contenus de démonstration et documentation des modules en 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU / 🇪🇪 ET | |
+| **Authentification unique et LDAP** *(1.85, bêta)* | OpenID Connect (Entra ID, Keycloak, Authentik, Okta…) et LDAP/AD ; rôles issus des groupes ; les comptes locaux ne sont jamais repris | |
+| **Jetons d'API et webhooks** *(1.85, bêta)* | Jetons avec droits par module pour n8n, Make, Node-RED ou des scripts ; webhooks signés et sobres en données | |
+| **Intégrations** *(1.85, bêta)* | Synchronisation des actifs NetBox (lecture seule), interface d'IA Ollama ou compatible OpenAI, Nextcloud/WebDAV ; ordre des onglets réglable | |
+| **Protection des preuves** *(1.85, bêta)* | Journal d'audit détectant les manipulations (chaîne HMAC, sceaux, vérification sans connexion), protection contre la suppression | |
+| **Catalogues fournis** *(1.85, bêta)* | NIST CSF 2.0 (avec renvois vers ISO 27001), HIPAA Security Rule, AU ISM / Essential Eight, règlement d'exécution NIS2, HU MK 7/2024 — désactivés par défaut | NIST CSF / HIPAA / NIS2 |
 
 La documentation détaillée par module (DE/EN/FR/NL/HU) se trouve dans le dépôt sous
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs).
@@ -80,4 +92,6 @@ administrateur doit l'importer manuellement (se procurer une copie sous licence,
 fichier JSON, exécuter `bash scripts/import-iso-controls.sh path/to/iso-controls.json`).
 Référentiels utilisables **sans** licence ISO : BSI IT-Grundschutz, NIS2 de l'UE, EUCS, règlement
 européen sur l'IA et CRA — fondés sur la législation de l'UE accessible au public et sur des
-publications fédérales allemandes, entièrement préinstallés.
+publications fédérales allemandes, entièrement préinstallés. Avec la 1.85 (bêta), d'autres catalogues issus de sources publiques sont
+fournis comme paquets facultatifs (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight,
+règlement d'exécution NIS2, HU MK 7/2024), chacun avec sa source et sa licence.

@@ -2,15 +2,21 @@
 
 *🇩🇪 [Deutsch](Home) · 🇬🇧 [English](Home-en) · 🇫🇷 [Français](Home-fr) · 🇳🇱 [Nederlands](Home-nl) · 🇭🇺 Magyar · 🇪🇪 [Eesti](Home-et)*
 
-Az **ISMS Builder** egy **saját üzemeltetésű webes platform** az információbiztonság-irányítási
-rendszer (ISMS) kezeléséhez. Lefedi a teljes megfelelőségi ciklust — a szabályzatok
-elkészítésétől az auditbizonyítékokig — az ISO 27001:2022, a NIS2, a GDPR, a BSI IT-Grundschutz és
-más keretrendszerek esetében.
+Az **ISMS Builder** egy **saját üzemeltetésű GRC-platform** (irányítás, kockázat és megfelelés),
+amelynek magja egy információbiztonság-irányítási rendszer (ISMS). Lefedi a teljes megfelelőségi
+ciklust — a szabályzatoktól, kockázatoktól, eszközöktől, beszállítóktól, auditoktól és incidensektől
+az auditbizonyítékokig — az ISO 27001:2022, a NIS2, a GDPR, a BSI IT-Grundschutz, az ISO 22301 és
+más keretrendszerek, például a NIST CSF 2.0 és a HIPAA Security Rule (az 1.85-tel, béta) esetében,
+a köztük lévő kereszthivatkozásokkal.
 
 **Nincs felhő. Nincs SaaS-díj. Az adatai az Ön szerverén maradnak.**
 
 > Kis- és középvállalkozásoknak, informatikai csapatoknak és tanácsadóknak készült, akiknek valódi
-> ISMS-eszközre van szükségük ötjegyű szállítói szerződés nélkül.
+> GRC/ISMS-eszközre van szükségük ötjegyű szállítói szerződés nélkül.
+
+> **Az 1.85-tel (béta):** egyszeri bejelentkezés és LDAP, API-tokenek és webhookok, NetBox-szinkron,
+> választható helyi MI-felület, manipulációt felismerő auditnapló és új kontrollkatalógusok —
+> lásd: **[Előzetes 1.85](Preview-1.85-Beta-hu)**.
 
 ## Rendeltetés és hatókör
 
@@ -39,15 +45,16 @@ termék volna.
   modulok áttekintése
 - **[GYIK](FAQ-hu)** — gyakran ismételt kérdések
 - **[Közreműködés](Contributing-hu)** — hogyan járulhat hozzá a projekthez
-- **[Előzetes: újdonságok az 1.84-es verzióban (béta)](Preview-1.84-Beta-hu)** — béta
-  fejlesztés alatt álló, még közzé nem tett funkciók
+- **[Előzetes: újdonságok az 1.85-ös verzióban (béta)](Preview-1.85-Beta-hu)** — béta
+  fejlesztés alatt álló funkciók, még nincsenek kiadva
+- **[Újdonságok az 1.84-es verzióban](Preview-1.84-Beta-hu)** — megjelent 2026. november 15-én
 
 ## Fontos külső hivatkozások
 
 - [README](https://github.com/coolstartnow/isms-builder#readme) — gyorsindítás, teljes
   funkciólista, képernyőképek
 - [`docs/`](https://github.com/coolstartnow/isms-builder/tree/main/docs) — részletes
-  modul-dokumentáció (DE/EN/FR/NL/HU; észt a bétában), architektúra-referencia, OpenAPI-leírás
+  modul-dokumentáció (DE/EN/FR/NL/HU/ET), architektúra-referencia, OpenAPI-leírás
 - [CONTRIBUTING.md](https://github.com/coolstartnow/isms-builder/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/coolstartnow/isms-builder/blob/main/SECURITY.md)
 - [Útiterv](https://github.com/coolstartnow/isms-builder#roadmap)

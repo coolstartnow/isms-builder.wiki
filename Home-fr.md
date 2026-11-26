@@ -2,15 +2,21 @@
 
 *🇩🇪 [Deutsch](Home) · 🇬🇧 [English](Home-en) · 🇫🇷 Français · 🇳🇱 [Nederlands](Home-nl) · 🇭🇺 [Magyar](Home-hu) · 🇪🇪 [Eesti](Home-et)*
 
-**ISMS Builder** est une **plateforme web auto-hébergée** pour gérer un système de management de
-la sécurité de l'information (SMSI). Elle couvre tout le cycle de conformité — de la rédaction des
-politiques aux preuves d'audit — pour ISO 27001:2022, NIS2, RGPD, BSI IT-Grundschutz et d'autres
-référentiels.
+**ISMS Builder** est une **plateforme GRC auto-hébergée** (gouvernance, risques et conformité)
+dont le cœur est un système de management de la sécurité de l'information (SMSI). Elle couvre tout
+le cycle de conformité — politiques, risques, actifs, fournisseurs, audits et incidents jusqu'aux
+preuves d'audit — pour ISO 27001:2022, NIS2, RGPD, BSI IT-Grundschutz, ISO 22301 et d'autres
+référentiels comme NIST CSF 2.0 et la HIPAA Security Rule (avec la 1.85, en bêta), avec des renvois
+entre eux.
 
 **Pas de cloud. Pas d'abonnement SaaS. Vos données restent sur votre serveur.**
 
 > Conçu pour les PME, les équipes informatiques et les consultants qui ont besoin d'un véritable
-> outil de SMSI sans contrat de fournisseur à cinq chiffres.
+> outil GRC/SMSI sans contrat de fournisseur à cinq chiffres.
+
+> **Avec la 1.85 (bêta) :** authentification unique et LDAP, jetons d'API et webhooks, synchronisation
+> NetBox, interface d'IA locale au choix, journal d'audit détectant les manipulations et nouveaux
+> catalogues de mesures — voir **[Aperçu 1.85](Preview-1.85-Beta-fr)**.
 
 ## Usage prévu et périmètre
 
@@ -39,15 +45,16 @@ s'agirait d'un produit commercial déguisé.
   chaque module
 - **[FAQ](FAQ-fr)** — questions fréquentes
 - **[Contribuer](Contributing-fr)** — comment contribuer au projet
-- **[Aperçu : nouveautés de la version 1.84 (bêta)](Preview-1.84-Beta-fr)** — fonctions en
+- **[Aperçu : nouveautés de la version 1.85 (bêta)](Preview-1.85-Beta-fr)** — fonctions en
   développement bêta, pas encore publiées
+- **[Nouveautés de la version 1.84](Preview-1.84-Beta-fr)** — publiée le 15 novembre 2026
 
 ## Liens externes importants
 
 - [README](https://github.com/coolstartnow/isms-builder#readme) — démarrage rapide, liste complète
   des fonctions, captures d'écran
 - [`docs/`](https://github.com/coolstartnow/isms-builder/tree/main/docs) — documentation détaillée
-  des modules (DE/EN/FR/NL/HU; ET en bêta), référence d'architecture, spécification OpenAPI
+  des modules (DE/EN/FR/NL/HU/ET), référence d'architecture, spécification OpenAPI
 - [CONTRIBUTING.md](https://github.com/coolstartnow/isms-builder/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/coolstartnow/isms-builder/blob/main/SECURITY.md)
 - [Feuille de route](https://github.com/coolstartnow/isms-builder#roadmap)

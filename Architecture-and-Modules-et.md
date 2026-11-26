@@ -8,19 +8,24 @@
 server/
   index.js          — Express app setup, router mounts
   auth.js           — JWT auth, RBAC ranks, session
-  routes/            — 31 Express route modules (one per domain)
+  routes/            — 39 Express route modules (one per domain)
   db/                 — Data stores (jsonStore / sqliteStore / orgSettingsStore / …)
-  ai/                 — Semantic search (embedder, embeddingStore, lexicalSearch)
+  ai/                 — AI client (Ollama or OpenAI-compatible), semantic search, drafts
+  sso/                — OpenID Connect and LDAP sign-in (1.85, beta)
+  api/                — API tokens and webhooks (1.85, beta)
+  audit/              — evidence protection: audit chain, seals, verification (1.85, beta)
+  integrations/       — NetBox asset sync (1.85, beta)
+  catalogs/           — built-in control catalogues as JSON packs (1.85, beta)
   reports.js          — Report generation logic
 ui/
   index.html          — SPA shell (Atlassian Dark Theme)
-  app.js              — all render functions, ~17,600 lines vanilla JS
+  app.js              — all render functions, ~20,600 lines vanilla JS
   style.css           — CSS variables, dark theme
 data/                 — JSON files / SQLite DB (gitignored)
 docs/
   ISMS-build-documentation.md  — full architecture reference
   architecture/                — C4 diagrams, data model, OpenAPI 3.0.3 spec
-tests/                 — Jest + Supertest (900+ tests, --runInBand)
+tests/                 — Jest + Supertest + headless Chrome (about 2,150 tests in 180 suites)
 ```
 
 - **Autentimine:** JWT-küpsis (`sm_session`), bcrypt-paroolid, TOTP 2FA (kogu organisatsioonile
@@ -31,8 +36,10 @@ tests/                 — Jest + Supertest (900+ tests, --runInBand)
   olemas
 - **Auditilogi:** iga loomise, muutmise, kustutamise ja sisselogimise toiming salvestatakse,
   on filtreeritav ja eksporditav
+- **Uus versioonis 1.85 (beeta):** ühekordne sisselogimine (OIDC) ja LDAP/AD, TI Ollama või
+  OpenAI-ühilduva serveri kaudu, auditilogi valikuliselt manipuleerimist tuvastava HMAC-ahelana
 
-C4 diagrammide, täieliku andmemudeli ja OpenAPI 3.0.3 spetsifikatsiooni (250 operatsiooni) kohta vt
+C4 diagrammide, täieliku andmemudeli ja OpenAPI 3.0.3 spetsifikatsiooni (umbes 300 operatsiooni) kohta vt
 hoidlas kausta [`docs/architecture/`](https://github.com/coolstartnow/isms-builder/tree/main/docs/architecture).
 
 ## Moodulite ülevaade
@@ -63,7 +70,12 @@ hoidlas kausta [`docs/architecture/`](https://github.com/coolstartnow/isms-build
 | **Jälgitavus** | Iga kirje on seotud SoA meetmete ja poliitikadokumentidega — mõlemas suunas | |
 | **Semantiline otsing** | Kohalik TI-otsing Ollama kaudu (nomic-embed-text) märksõnade varuvariandiga | |
 | **Mitu üksust** | Kontserni struktuuri puu, üksusepõhine kohaldatavus meetmetele ja poliitikatele | |
-| **Mitmekeelne liides ja demoandmed** | Täielik liides, demosisu ja moodulite dokumentatsioon keeltes 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU · 🇪🇪 ET (beetas) | |
+| **Mitmekeelne liides ja demoandmed** | Täielik liides, demosisu ja moodulite dokumentatsioon keeltes 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU / 🇪🇪 ET | |
+| **Ühekordne sisselogimine ja LDAP** *(1.85, beeta)* | OpenID Connect (Entra ID, Keycloak, Authentik, Okta …) ja LDAP/AD; rollid gruppidest; kohalikke kontosid ei võeta kunagi üle | |
+| **API-tõendid ja veebikonksud** *(1.85, beeta)* | Mooduli kaupa õigustega tõendid n8n-i, Make'i, Node-REDi või skriptide jaoks; allkirjastatud, andmesäästlikud veebikonksud | |
+| **Integratsioonid** *(1.85, beeta)* | NetBoxi varade sünkroonimine (ainult lugemine), TI-liides Ollama või OpenAI-ühilduv, Nextcloud/WebDAV; vahekaartide järjekord määratav | |
+| **Tõendikaitse** *(1.85, beeta)* | Manipuleerimist tuvastav auditilogi (HMAC-ahel, pitserid, kontroll ilma sisselogimiseta), kustutuskaitse | |
+| **Kaasas olevad kataloogid** *(1.85, beeta)* | NIST CSF 2.0 (ristviidetega ISO 27001-le), HIPAA Security Rule, AU ISM / Essential Eight, NIS2 rakendusmäärus, HU MK 7/2024 — vaikimisi välja lülitatud | NIST CSF / HIPAA / NIS2 |
 
 Üksikasjalik moodulite dokumentatsioon valdkondade kaupa (DE/EN/FR/NL/HU) asub hoidlas failides
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs).
@@ -79,4 +91,6 @@ administraator peab selle käsitsi importima (hankida litsentseeritud eksemplar,
 JSON-fail, käivitada `bash scripts/import-iso-controls.sh path/to/iso-controls.json`).
 Raamistikud, mida saab kasutada **ilma** ISO litsentsita: BSI IT-Grundschutz, ELi NIS2, EUCS, ELi
 tehisintellekti määrus ja CRA — need põhinevad avalikult kättesaadaval ELi õigusel ja Saksa
-liidu avaldistel ning on täielikult eelinstallitud.
+liidu avaldistel ning on täielikult eelinstallitud. Versiooniga 1.85 (beeta) lisanduvad avalikest allikatest pärit kataloogid
+valikuliste pakettidena (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight,
+NIS2 rakendusmäärus, HU MK 7/2024), igaüks koos allika ja litsentsiga.

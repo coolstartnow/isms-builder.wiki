@@ -8,19 +8,24 @@
 server/
   index.js          — Express app setup, router mounts
   auth.js           — JWT auth, RBAC ranks, session
-  routes/            — 31 Express route modules (one per domain)
+  routes/            — 39 Express route modules (one per domain)
   db/                 — Data stores (jsonStore / sqliteStore / orgSettingsStore / …)
-  ai/                 — Semantic search (embedder, embeddingStore, lexicalSearch)
+  ai/                 — AI client (Ollama or OpenAI-compatible), semantic search, drafts
+  sso/                — OpenID Connect and LDAP sign-in (1.85, beta)
+  api/                — API tokens and webhooks (1.85, beta)
+  audit/              — evidence protection: audit chain, seals, verification (1.85, beta)
+  integrations/       — NetBox asset sync (1.85, beta)
+  catalogs/           — built-in control catalogues as JSON packs (1.85, beta)
   reports.js          — Report generation logic
 ui/
   index.html          — SPA shell (Atlassian Dark Theme)
-  app.js              — all render functions, ~17,600 lines vanilla JS
+  app.js              — all render functions, ~20,600 lines vanilla JS
   style.css           — CSS variables, dark theme
 data/                 — JSON files / SQLite DB (gitignored)
 docs/
   ISMS-build-documentation.md  — full architecture reference
   architecture/                — C4 diagrams, data model, OpenAPI 3.0.3 spec
-tests/                 — Jest + Supertest (900+ tests, --runInBand)
+tests/                 — Jest + Supertest + headless Chrome (about 2,150 tests in 180 suites)
 ```
 
 - **Authenticatie:** JWT-cookie (`sm_session`), bcrypt-wachtwoorden, TOTP-2FA (organisatiebreed af
@@ -31,10 +36,12 @@ tests/                 — Jest + Supertest (900+ tests, --runInBand)
   als terugvaloptie
 - **Auditlog:** elke aanmaak-, wijzigings-, verwijder- en inlogactie wordt vastgelegd, is te
   filteren en te exporteren
+- **Nieuw met 1.85 (bèta):** single sign-on (OIDC) en LDAP/AD, AI via Ollama of een OpenAI-compatibele
+  server, auditlog optioneel als HMAC-keten die manipulatie detecteert (bewijsbescherming)
 
 Zie [`docs/architecture/`](https://github.com/coolstartnow/isms-builder/tree/main/docs/architecture)
 in de repository voor C4-diagrammen, het volledige gegevensmodel en de OpenAPI 3.0.3-specificatie
-(250 operaties).
+(circa 300 operaties).
 
 ## Overzicht van de modules
 
@@ -64,7 +71,12 @@ in de repository voor C4-diagrammen, het volledige gegevensmodel en de OpenAPI 3
 | **Traceerbaarheid** | Elk record is gekoppeld aan SoA-maatregelen en beleidsdocumenten — in beide richtingen | |
 | **Semantisch zoeken** | Lokaal zoeken met AI via Ollama (nomic-embed-text) met terugval op trefwoorden | |
 | **Meerdere entiteiten** | Boomstructuur van de concernstructuur, toepasselijkheid per entiteit voor maatregelen en beleid | |
-| **Meertalige interface en demogegevens** | Volledige interface, democontent en moduledocumentatie in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU · 🇪🇪 ET (in de bèta) | |
+| **Meertalige interface en demogegevens** | Volledige interface, democontent en moduledocumentatie in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU / 🇪🇪 ET | |
+| **Single sign-on en LDAP** *(1.85, bèta)* | OpenID Connect (Entra ID, Keycloak, Authentik, Okta …) en LDAP/AD; rollen uit groepen; lokale accounts worden nooit overgenomen | |
+| **API-tokens en webhooks** *(1.85, bèta)* | Tokens met rechten per module voor n8n, Make, Node-RED of scripts; ondertekende, dataminimale webhooks | |
+| **Integraties** *(1.85, bèta)* | NetBox-assetsynchronisatie (alleen lezen), AI-interface Ollama of OpenAI-compatibel, Nextcloud/WebDAV; volgorde van de tabbladen instelbaar | |
+| **Bewijsbescherming** *(1.85, bèta)* | Auditlog dat manipulatie detecteert (HMAC-keten, zegels, controle zonder aanmelding), verwijderbeveiliging | |
+| **Meegeleverde catalogi** *(1.85, bèta)* | NIST CSF 2.0 (met kruisverwijzingen naar ISO 27001), HIPAA Security Rule, AU ISM / Essential Eight, NIS2-uitvoeringsverordening, HU MK 7/2024 — standaard uit | NIST CSF / HIPAA / NIS2 |
 
 Gedetailleerde moduledocumentatie per gebied (DE/EN/FR/NL/HU) staat in de repository onder
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs).
@@ -81,3 +93,7 @@ JSON-bestand voorbereiden, `bash scripts/import-iso-controls.sh path/to/iso-cont
 uitvoeren). Kaders die **zonder** ISO-licentie bruikbaar zijn: BSI IT-Grundschutz, EU NIS2, EUCS,
 EU-AI-verordening en CRA — gebaseerd op openbaar beschikbare EU-wetgeving en Duitse federale
 publicaties, volledig voorgeïnstalleerd.
+
+Met 1.85 (bèta) komen extra catalogi uit openbare bronnen als optionele pakketten (NIST CSF 2.0,
+HIPAA Security Rule, AU ISM / Essential Eight, NIS2-uitvoeringsverordening, HU MK 7/2024), elk met
+bron en licentie.

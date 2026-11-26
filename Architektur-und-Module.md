@@ -8,19 +8,24 @@
 server/
   index.js          — Express-App-Setup, Router-Einbindung
   auth.js           — JWT-Auth, RBAC-Ränge, Session
-  routes/           — 31 Express-Route-Module (eines pro Domäne)
+  routes/           — 39 Express-Route-Module (eines pro Domäne)
   db/                — Datenspeicher (jsonStore / sqliteStore / orgSettingsStore / …)
-  ai/                — Semantische Suche (embedder, embeddingStore, lexicalSearch)
+  ai/                — KI-Anbindung (Ollama oder OpenAI-kompatibel), semantische Suche, Entwürfe
+  sso/               — Anmeldung über OpenID Connect und LDAP (1.85, Beta)
+  api/               — API-Tokens und Webhooks (1.85, Beta)
+  audit/             — Nachweisschutz: Audit-Kette, Siegel, Prüfung (1.85, Beta)
+  integrations/      — NetBox-Asset-Abgleich (1.85, Beta)
+  catalogs/          — mitgelieferte Control-Kataloge als JSON-Pakete (1.85, Beta)
   reports.js         — Report-Generierung
 ui/
   index.html         — SPA-Shell (Atlassian Dark Theme)
-  app.js             — sämtliche Render-Funktionen, ~17.600 Zeilen Vanilla JS
+  app.js             — sämtliche Render-Funktionen, ~20.600 Zeilen Vanilla JS
   style.css          — CSS-Variablen, Dark Theme
 data/                — JSON-Dateien / SQLite-DB (gitignored)
 docs/
   ISMS-build-documentation.md  — vollständige Architektur-Referenz
   architecture/                — C4-Diagramme, Datenmodell, OpenAPI-3.0.3-Spezifikation
-tests/                — Jest + Supertest (900+ Tests, --runInBand)
+tests/                — Jest + Supertest + Headless-Chrome (rund 2.150 Tests in 180 Suiten)
 ```
 
 - **Auth**: JWT-Cookie (`sm_session`), bcrypt-Passwörter, TOTP-2FA (org-weit erzwingbar)
@@ -29,9 +34,11 @@ tests/                — Jest + Supertest (900+ Tests, --runInBand)
 - **KI**: Optional lokales Ollama (nomic-embed-text); Keyword-Suche immer als Fallback
 - **Audit-Log**: Jede Create/Update/Delete/Login-Aktion wird protokolliert, filterbar,
   exportierbar
+- **Neu mit 1.85 (Beta)**: Single Sign-On (OIDC) und LDAP/AD, KI wahlweise über Ollama oder einen
+  OpenAI-kompatiblen Server, Audit-Log optional als manipulationserkennende HMAC-Kette (Nachweisschutz)
 
 Ausführlich: [`docs/architecture/`](https://github.com/coolstartnow/isms-builder/tree/main/docs/architecture)
-im Repo (C4-Diagramme, vollständiges Datenmodell, OpenAPI 3.0.3 mit 250 Operationen).
+im Repo (C4-Diagramme, vollständiges Datenmodell, OpenAPI 3.0.3 mit rund 300 Operationen).
 
 ## Module im Überblick
 
@@ -61,7 +68,12 @@ im Repo (C4-Diagramme, vollständiges Datenmodell, OpenAPI 3.0.3 mit 250 Operati
 | **Traceability** | Jeder Datensatz verlinkt bidirektional zu SoA-Controls + Richtliniendokumenten | |
 | **Semantische Suche** | Lokale KI-Suche via Ollama (nomic-embed-text) mit Keyword-Fallback | |
 | **Multi-Entity** | Konzernstruktur-Baum, entitätsspezifische Anwendbarkeit für Controls und Richtlinien | |
-| **Mehrsprachige UI & Demodaten** | Vollständige UI, Demo-Inhalte und Modul-Dokumentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU · 🇪🇪 ET (in der Beta) | |
+| **Mehrsprachige UI & Demodaten** | Vollständige UI, Demo-Inhalte und Modul-Dokumentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU / 🇪🇪 ET | |
+| **Single Sign-On & LDAP** *(1.85, Beta)* | OpenID Connect (Entra ID, Keycloak, Authentik, Okta …) und LDAP/AD; Rollen aus Gruppen; lokale Konten werden nie übernommen | |
+| **API-Tokens & Webhooks** *(1.85, Beta)* | Tokens mit Rechten je Modul für n8n, Make, Node-RED oder Skripte; signierte, datensparsame Webhooks | |
+| **Integrationen** *(1.85, Beta)* | NetBox-Asset-Abgleich (nur lesend), KI-Schnittstelle Ollama oder OpenAI-kompatibel, Nextcloud/WebDAV; Reihenfolge der Reiter einstellbar | |
+| **Nachweisschutz** *(1.85, Beta)* | Manipulationserkennendes Audit-Log (HMAC-Kette, Siegel, Prüfung ohne Anmeldung), Löschschutz | |
+| **Mitgelieferte Kataloge** *(1.85, Beta)* | NIST CSF 2.0 (mit Querverweisen zu ISO 27001), HIPAA Security Rule, AU ISM / Essential Eight, NIS2-Durchführungsverordnung, HU MK 7/2024 — standardmäßig aus | NIST CSF / HIPAA / NIS2 |
 
 Ausführliche Modul-Dokumentation je Bereich (DE/EN/FR/NL/HU) liegt im Repo unter
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs).
@@ -78,4 +90,6 @@ aus — der Administrator muss diese manuell importieren (lizenzierte Kopie beso
 JSON-Datei vorbereiten, `bash scripts/import-iso-controls.sh path/to/iso-controls.json`
 ausführen). Rahmenwerke, die **ohne** ISO-Lizenz sofort nutzbar sind: BSI IT-Grundschutz,
 EU NIS2, EUCS, EU AI Act und CRA — basierend auf öffentlich verfügbarer EU-Gesetzgebung
-und deutschen Bundespublikationen, vollständig vorinstalliert.
+und deutschen Bundespublikationen, vollständig vorinstalliert. Mit 1.85 (Beta) kommen weitere Kataloge aus öffentlichen Quellen als
+abschaltbare Pakete dazu (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight,
+NIS2-Durchführungsverordnung, HU MK 7/2024), jeweils mit Quelle und Lizenz.

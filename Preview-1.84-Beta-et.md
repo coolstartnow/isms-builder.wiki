@@ -1,12 +1,10 @@
-# Eelvaade: uuendused versioonis 1.84 (beeta)
+# Uuendused versioonis 1.84
 
 *🇩🇪 [Deutsch](Vorschau-1.84-Beta) · 🇬🇧 [English](Preview-1.84-Beta-en) · 🇫🇷 [Français](Preview-1.84-Beta-fr) · 🇳🇱 [Nederlands](Preview-1.84-Beta-nl) · 🇭🇺 [Magyar](Preview-1.84-Beta-hu) · 🇪🇪 Eesti*
 
-> **Seis: 2. november 2026 — arendusversioon `1.84.0-beta.35`. Pole veel avaldatud.**
-> See leht kirjeldab beetaarenduses olevaid funktsioone. Need **ei ole saadaval avaldatud Dockeri
-> tõmmises ega üheski väljalaskes** ja **väljalaskekuupäeva pole**. Maht, nimetused ja käitumine
-> võivad enne väljalaset muutuda. Tootmiskasutuses kehtib endiselt avaldatud versioon (vt
-> [Docker](Docker-en)).
+> **Avaldatud versiooniga 1.84.0 15. novembril 2026.** See leht kirjutati arendusversiooni
+> `1.84.0-beta.35` (2. november 2026) eelvaatena; määrav on
+> [CHANGELOG](https://github.com/coolstartnow/isms-builder/blob/main/CHANGELOG.md). Praegu arenduses: [Eelvaade 1.85](Preview-1.85-Beta-et).
 
 Kõik tekstid ja mallid on kohandamiseks mõeldud ettepanekud — **mitte õigusnõu** ega ametlikud
 kontrollnimekirjad. Prantsuse, hollandi, ungari ja eesti keele erialatekstid on meie enda tõlked;

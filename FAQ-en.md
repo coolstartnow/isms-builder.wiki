@@ -8,6 +8,25 @@ No. ISMS Builder is self-hosted only — no cloud, no SaaS fees, no managed serv
 Deployment, TLS, hardening, backups, updates, and access control are yours. See [Home](Home-en)
 for the full intended use and scope.
 
+### Is ISMS Builder a GRC tool?
+
+Yes. Besides the ISMS core (policies, SoA, risks, assets, measures) it covers governance
+(management reviews, policy acknowledgements, audit programmes), risk (risk register, BIA,
+suppliers) and compliance (several frameworks with cross-references, GDPR, NIS2 reporting
+deadlines, audit evidence). With 1.85 (beta) it adds NIST CSF 2.0, the HIPAA Security Rule and
+a tamper-evident audit log.
+
+### Is ISMS Builder multi-tenant?
+
+Not at the moment. One installation serves one organisation; a group structure (holding and
+subsidiaries) is mapped with *Entities*. Several organisations — for example a consultant's
+clients — run in separate instances, e.g. one Docker container with its own data directory each.
+
+### Can I work offline, e.g. while travelling?
+
+Yes, with the Android app: it works offline and synchronises with the server over Wi-Fi or a
+file bundle (mobile sync, requires `STORAGE_BACKEND=json`). The app is not publicly released yet.
+
 ### Does ISMS Builder replace certification or legal advice?
 
 No. The tool helps organise and evidence the work towards ISO 27001, NIS2, GDPR/DSGVO,

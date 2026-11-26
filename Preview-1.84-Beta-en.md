@@ -1,12 +1,10 @@
-# Preview: What's new in version 1.84 (beta)
+# What's new in version 1.84
 
 *🇩🇪 [Deutsch](Vorschau-1.84-Beta) · 🇬🇧 English · 🇫🇷 [Français](Preview-1.84-Beta-fr) · 🇳🇱 [Nederlands](Preview-1.84-Beta-nl) · 🇭🇺 [Magyar](Preview-1.84-Beta-hu) · 🇪🇪 [Eesti](Preview-1.84-Beta-et)*
 
-> **Status: 2 November 2026 — development build `1.84.0-beta.35`. Not released yet.**
-> This page describes features that are in beta development. They are **not available in the
-> published Docker image or in any release**, and there is **no release date**. Scope, names
-> and behaviour may change before the release. For production use, the published version still
-> applies (see [Docker](Docker-en)).
+> **Released with version 1.84.0 on 15 November 2026.** This page was written as a preview of
+> development build `1.84.0-beta.35` (2 November 2026); the
+> [CHANGELOG](https://github.com/coolstartnow/isms-builder/blob/main/CHANGELOG.md) is authoritative. In progress now: [Preview 1.85](Preview-1.85-Beta-en).
 
 All texts and templates are suggestions to adapt — **not legal advice** and not official
 checklists. Technical texts in French, Dutch, Hungarian and Estonian are our own translations; a

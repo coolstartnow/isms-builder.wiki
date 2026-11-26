@@ -8,30 +8,36 @@
 server/
   index.js          — Express app setup, router mounts
   auth.js           — JWT auth, RBAC ranks, session
-  routes/            — 31 Express route modules (one per domain)
+  routes/            — 39 Express route modules (one per domain)
   db/                 — Data stores (jsonStore / sqliteStore / orgSettingsStore / …)
-  ai/                 — Semantic search (embedder, embeddingStore, lexicalSearch)
+  ai/                 — AI client (Ollama or OpenAI-compatible), semantic search, drafts
+  sso/                — OpenID Connect and LDAP sign-in (1.85, beta)
+  api/                — API tokens and webhooks (1.85, beta)
+  audit/              — evidence protection: audit chain, seals, verification (1.85, beta)
+  integrations/       — NetBox asset sync (1.85, beta)
+  catalogs/           — built-in control catalogues as JSON packs (1.85, beta)
   reports.js          — Report generation logic
 ui/
   index.html          — SPA shell (Atlassian Dark Theme)
-  app.js              — all render functions, ~17,600 lines vanilla JS
+  app.js              — all render functions, ~20,600 lines vanilla JS
   style.css           — CSS variables, dark theme
 data/                 — JSON files / SQLite DB (gitignored)
 docs/
   ISMS-build-documentation.md  — full architecture reference
   architecture/                — C4 diagrams, data model, OpenAPI 3.0.3 spec
-tests/                 — Jest + Supertest (900+ tests, --runInBand)
+tests/                 — Jest + Supertest + headless Chrome (about 2,150 tests in 180 suites)
 ```
 
-- **Auth:** JWT cookie (`sm_session`), bcrypt passwords, TOTP 2FA (enforceable org-wide)
+- **Auth:** JWT cookie (`sm_session`) with server-side sessions, bcrypt passwords, TOTP 2FA (enforceable org-wide); with 1.85 also single sign-on (OIDC) and LDAP/AD
 - **RBAC:** `reader` → `editor` / `dept_head` → `contentowner` / `auditor` → `admin`
 - **Persistence:** JSON files (default/demo) or SQLite/MariaDB/PostgreSQL via Knex
-- **AI:** Optional local Ollama (nomic-embed-text); keyword search always available as
-  fallback
-- **Audit Log:** every create/update/delete/login action recorded, filterable, exportable
+- **AI:** Optional local AI — Ollama or (with 1.85) an OpenAI-compatible server; keyword search
+  always available as fallback
+- **Audit Log:** every create/update/delete/login action recorded, filterable, exportable; with 1.85
+  optionally as a tamper-evident HMAC chain (evidence protection)
 
 See [`docs/architecture/`](https://github.com/coolstartnow/isms-builder/tree/main/docs/architecture)
-in the repo for C4 diagrams, the full data model, and the OpenAPI 3.0.3 spec (250
+in the repo for C4 diagrams, the full data model, and the OpenAPI 3.0.3 spec (about 300
 operations).
 
 ## Module overview
@@ -62,9 +68,14 @@ operations).
 | **Traceability** | Every record links to SoA controls + policy documents — bidirectional | |
 | **Semantic Search** | Local AI search via Ollama (nomic-embed-text) with keyword fallback | |
 | **Multi-Entity** | Corporate structure tree, per-entity applicability for controls and policies | |
-| **Multilingual UI & Demo Data** | Full UI, demo content and module documentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU · 🇪🇪 ET (in beta) | |
+| **Multilingual UI & Demo Data** | Full UI, demo content and module documentation in 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU / 🇪🇪 ET | |
+| **Single Sign-On & LDAP** *(1.85, beta)* | OpenID Connect (Entra ID, Keycloak, Authentik, Okta …) and LDAP/AD; roles from groups; local accounts never taken over | |
+| **API tokens & webhooks** *(1.85, beta)* | Tokens with per-module rights for n8n, Make, Node-RED or scripts; signed, data-minimal webhooks | |
+| **Integrations** *(1.85, beta)* | NetBox asset sync (read-only), AI interface Ollama or OpenAI-compatible, Nextcloud/WebDAV; sub-tab order configurable | |
+| **Evidence protection** *(1.85, beta)* | Tamper-evident audit log (HMAC chain, seals, verification without login), deletion lock | |
+| **Built-in catalogues** *(1.85, beta)* | NIST CSF 2.0 (with ISO 27001 cross-references), HIPAA Security Rule, AU ISM / Essential Eight, NIS2 Implementing Regulation, HU MK 7/2024 — off by default | NIST CSF / HIPAA / NIS2 |
 
-Detailed module documentation per area (DE/EN/FR/NL/HU) lives in the repo under
+Detailed module documentation per area (DE/EN/FR/NL/HU/ET) lives in the repo under
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs).
 
 ## ⚠ Important: ISO controls require manual installation
@@ -79,4 +90,6 @@ content — the administrator must manually import it (obtain a licensed copy, p
 JSON file, run `bash scripts/import-iso-controls.sh path/to/iso-controls.json`).
 Frameworks usable **without** an ISO licence: BSI IT-Grundschutz, EU NIS2, EUCS, EU AI
 Act, and CRA — based on publicly available EU legislation and German federal
-publications, fully pre-installed.
+publications, fully pre-installed. With 1.85 (beta), further catalogues from public sources are shipped
+as optional packs (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight, NIS2 Implementing
+Regulation, HU MK 7/2024), each with its source and licence.

@@ -1,12 +1,10 @@
-# Aperçu : nouveautés de la version 1.84 (bêta)
+# Nouveautés de la version 1.84
 
 *🇩🇪 [Deutsch](Vorschau-1.84-Beta) · 🇬🇧 [English](Preview-1.84-Beta-en) · 🇫🇷 Français · 🇳🇱 [Nederlands](Preview-1.84-Beta-nl) · 🇭🇺 [Magyar](Preview-1.84-Beta-hu) · 🇪🇪 [Eesti](Preview-1.84-Beta-et)*
 
-> **État : 2 novembre 2026 — version de développement `1.84.0-beta.35`. Pas encore publiée.**
-> Cette page décrit des fonctions en développement bêta. Elles ne sont **ni dans l'image Docker
-> publiée ni dans une version officielle**, et il n'y a **aucune date de publication**. Le
-> périmètre, les noms et le comportement peuvent changer d'ici la publication. En production, la
-> version publiée reste la référence (voir [Docker](Docker-en)).
+> **Publiée avec la version 1.84.0 le 15 novembre 2026.** Cette page a été rédigée comme aperçu de la
+> version de développement `1.84.0-beta.35` (2 novembre 2026) ; le
+> [CHANGELOG](https://github.com/coolstartnow/isms-builder/blob/main/CHANGELOG.md) fait foi. En cours : [Aperçu 1.85](Preview-1.85-Beta-fr).
 
 Tous les textes et modèles sont des propositions à adapter — **pas un conseil juridique** et pas
 des listes de contrôle officielles. Les textes techniques en français, néerlandais, hongrois et

@@ -103,6 +103,13 @@ Die vollständige, referenzierte Liste **jeder** vom Projekt verstandenen Variab
 [`.env.example`](https://github.com/coolstartnow/isms-builder/blob/main/.env.example) im
 Repository.
 
+### Neu mit 1.85 (Beta)
+
+Neue, optionale Variablen: `AI_PROVIDER`, `NETBOX_TOKEN`, `AUDIT_HMAC_KEY` / `AUDIT_HMAC_KEY_FILE`
+(Schlüssel des Nachweisschutzes außerhalb des Datenverzeichnisses), `AUDIT_LOG_MAX`,
+`API_TOKEN_RATE_PER_MIN`. **Das Daten-Volume behalten** — auch mit PostgreSQL oder MariaDB: API-Tokens,
+Webhooks, Logo, Sync-Konten und Sitzungen liegen immer in `DATA_DIR`.
+
 ## Wie entsteht das Datenbankschema?
 
 Weder `postgres:17` noch `mariadb:11` wissen irgendetwas über dieses Projekt — es sind

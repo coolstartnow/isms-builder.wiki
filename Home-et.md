@@ -2,14 +2,21 @@
 
 *🇩🇪 [Deutsch](Home) · 🇬🇧 [English](Home-en) · 🇫🇷 [Français](Home-fr) · 🇳🇱 [Nederlands](Home-nl) · 🇭🇺 [Magyar](Home-hu) · 🇪🇪 Eesti*
 
-**ISMS Builder** on **ise majutatav veebiplatvorm** infoturbe juhtimissüsteemi (ISMS) haldamiseks.
-See katab kogu vastavuse tsükli — poliitikate koostamisest auditi tõenditeni — ISO 27001:2022,
-NIS2, isikuandmete kaitse üldmääruse (GDPR), BSI IT-Grundschutzi ja muude raamistike jaoks.
+**ISMS Builder** on **ise majutatav GRC-platvorm** (juhtimine, riskid ja vastavus), mille tuumaks
+on infoturbe juhtimissüsteem (ISMS). See katab kogu vastavuse tsükli — poliitikatest, riskidest,
+varadest, tarnijatest, auditeist ja intsidentidest kuni auditi tõenditeni — ISO 27001:2022, NIS2,
+isikuandmete kaitse üldmääruse (GDPR), BSI IT-Grundschutzi, ISO 22301 ja muude raamistike, näiteks
+NIST CSF 2.0 ja HIPAA Security Rule'i (versiooniga 1.85, beetas) jaoks, koos nendevaheliste
+ristviidetega.
 
 **Ei mingit pilve. Ei mingeid SaaS-tasusid. Teie andmed jäävad teie serverisse.**
 
-> Mõeldud VKE-dele, IT-tiimidele ja nõustajatele, kes vajavad päris ISMS-tööriista ilma
+> Mõeldud VKE-dele, IT-tiimidele ja nõustajatele, kes vajavad päris GRC/ISMS-tööriista ilma
 > viiekohalise müüjalepinguta.
+
+> **Versiooniga 1.85 (beeta):** ühekordne sisselogimine ja LDAP, API-tõendid ja veebikonksud,
+> NetBoxi sünkroonimine, valitav kohalik TI-liides, manipuleerimist tuvastav auditilogi ja uued
+> meetmekataloogid — vt **[Eelvaade 1.85](Preview-1.85-Beta-et)**.
 
 ## Kasutusotstarve ja ulatus
 
@@ -36,15 +43,16 @@ kommertstoode.
   ülevaade
 - **[KKK](FAQ-et)** — korduma kippuvad küsimused
 - **[Kaastöö](Contributing-et)** — kuidas projektile kaasa aidata
-- **[Eelvaade: uuendused versioonis 1.84 (beeta)](Preview-1.84-Beta-et)** — beetaarenduses olevad,
-  veel avaldamata funktsioonid
+- **[Eelvaade: uuendused versioonis 1.85 (beeta)](Preview-1.85-Beta-et)** — beetaarenduses
+  olevad funktsioonid, pole veel avaldatud
+- **[Uuendused versioonis 1.84](Preview-1.84-Beta-et)** — avaldatud 15. novembril 2026
 
 ## Olulised välislingid
 
 - [README](https://github.com/coolstartnow/isms-builder#readme) — kiirstart, täielik
   funktsioonide loend, ekraanipildid
 - [`docs/`](https://github.com/coolstartnow/isms-builder/tree/main/docs) — üksikasjalik
-  moodulite dokumentatsioon (DE/EN/FR/NL/HU; eesti keel beetas), arhitektuuriviide, OpenAPI
+  moodulite dokumentatsioon (DE/EN/FR/NL/HU/ET), arhitektuuriviide, OpenAPI
   spetsifikatsioon
 - [CONTRIBUTING.md](https://github.com/coolstartnow/isms-builder/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/coolstartnow/isms-builder/blob/main/SECURITY.md)

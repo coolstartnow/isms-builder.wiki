@@ -8,19 +8,24 @@
 server/
   index.js          — Express app setup, router mounts
   auth.js           — JWT auth, RBAC ranks, session
-  routes/            — 31 Express route modules (one per domain)
+  routes/            — 39 Express route modules (one per domain)
   db/                 — Data stores (jsonStore / sqliteStore / orgSettingsStore / …)
-  ai/                 — Semantic search (embedder, embeddingStore, lexicalSearch)
+  ai/                 — AI client (Ollama or OpenAI-compatible), semantic search, drafts
+  sso/                — OpenID Connect and LDAP sign-in (1.85, beta)
+  api/                — API tokens and webhooks (1.85, beta)
+  audit/              — evidence protection: audit chain, seals, verification (1.85, beta)
+  integrations/       — NetBox asset sync (1.85, beta)
+  catalogs/           — built-in control catalogues as JSON packs (1.85, beta)
   reports.js          — Report generation logic
 ui/
   index.html          — SPA shell (Atlassian Dark Theme)
-  app.js              — all render functions, ~17,600 lines vanilla JS
+  app.js              — all render functions, ~20,600 lines vanilla JS
   style.css           — CSS variables, dark theme
 data/                 — JSON files / SQLite DB (gitignored)
 docs/
   ISMS-build-documentation.md  — full architecture reference
   architecture/                — C4 diagrams, data model, OpenAPI 3.0.3 spec
-tests/                 — Jest + Supertest (900+ tests, --runInBand)
+tests/                 — Jest + Supertest + headless Chrome (about 2,150 tests in 180 suites)
 ```
 
 - **Hitelesítés:** JWT-süti (`sm_session`), bcrypt jelszavak, TOTP 2FA (szervezet-szinten
@@ -32,8 +37,10 @@ tests/                 — Jest + Supertest (900+ tests, --runInBand)
   tartalékként
 - **Auditnapló:** minden létrehozási, módosítási, törlési és bejelentkezési művelet rögzítésre kerül,
   szűrhető és exportálható
+- **Újdonság az 1.85-ben (béta):** egyszeri bejelentkezés (OIDC) és LDAP/AD, MI Ollamán vagy
+  OpenAI-kompatibilis szerveren keresztül, auditnapló opcionálisan manipulációt felismerő HMAC-láncként
 
-A C4-diagramokért, a teljes adatmodellért és az OpenAPI 3.0.3 leírásért (250 művelet) lásd a tárolóban
+A C4-diagramokért, a teljes adatmodellért és az OpenAPI 3.0.3 leírásért (mintegy 300 művelet) lásd a tárolóban
 a [`docs/architecture/`](https://github.com/coolstartnow/isms-builder/tree/main/docs/architecture)
 mappát.
 
@@ -65,7 +72,12 @@ mappát.
 | **Nyomon követhetőség** | Minden rekord kapcsolódik SoA-intézkedésekhez és szabályzati dokumentumokhoz — mindkét irányban | |
 | **Szemantikus keresés** | Helyi MI-keresés Ollamán keresztül (nomic-embed-text), kulcsszavas tartalékkal | |
 | **Több entitás** | A vállalatszerkezet fastruktúrája, entitásonkénti alkalmazhatóság az intézkedésekhez és szabályzatokhoz | |
-| **Többnyelvű felület és demóadatok** | Teljes felület, demótartalom és modul-dokumentáció 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU nyelven; 🇪🇪 ET (a bétában) | |
+| **Többnyelvű felület és demóadatok** | Teljes felület, demótartalom és modul-dokumentáció 🇩🇪 DE / 🇬🇧 EN / 🇫🇷 FR / 🇳🇱 NL / 🇭🇺 HU / 🇪🇪 ET nyelven | |
+| **Egyszeri bejelentkezés és LDAP** *(1.85, béta)* | OpenID Connect (Entra ID, Keycloak, Authentik, Okta …) és LDAP/AD; szerepkörök csoportokból; helyi fiókot soha nem vesz át | |
+| **API-tokenek és webhookok** *(1.85, béta)* | Modulonkénti jogokkal rendelkező tokenek n8n, Make, Node-RED vagy szkriptek számára; aláírt, adattakarékos webhookok | |
+| **Integrációk** *(1.85, béta)* | NetBox-eszközszinkron (csak olvasás), MI-felület Ollama vagy OpenAI-kompatibilis, Nextcloud/WebDAV; a fülek sorrendje beállítható | |
+| **Bizonyítékvédelem** *(1.85, béta)* | Manipulációt felismerő auditnapló (HMAC-lánc, pecsétek, ellenőrzés bejelentkezés nélkül), törlésvédelem | |
+| **Mellékelt katalógusok** *(1.85, béta)* | NIST CSF 2.0 (ISO 27001 kereszthivatkozásokkal), HIPAA Security Rule, AU ISM / Essential Eight, NIS2 végrehajtási rendelet, HU MK 7/2024 — alapértelmezés szerint kikapcsolva | NIST CSF / HIPAA / NIS2 |
 
 A területenkénti részletes modul-dokumentáció (DE/EN/FR/NL/HU) a tárolóban található a
 [`docs/module-*.md`](https://github.com/coolstartnow/isms-builder/tree/main/docs) fájlokban.
@@ -81,4 +93,6 @@ rendszergazdának kézzel kell importálnia azt (licencelt példányt kell besze
 előkészíteni, majd futtatni: `bash scripts/import-iso-controls.sh path/to/iso-controls.json`).
 **ISO-licenc nélkül** használható keretrendszerek: BSI IT-Grundschutz, EU NIS2, EUCS, EU MI-rendelet
 és CRA — nyilvánosan elérhető uniós jogszabályokon és német szövetségi kiadványokon alapulnak, teljesen
-előre telepítve.
+előre telepítve. Az 1.85-tel (béta) további, nyilvános forrásokból származó katalógusok
+érkeznek opcionális csomagként (NIST CSF 2.0, HIPAA Security Rule, AU ISM / Essential Eight,
+NIS2 végrehajtási rendelet, HU MK 7/2024), mindegyik forrással és licenccel.

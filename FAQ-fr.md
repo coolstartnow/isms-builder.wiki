@@ -9,6 +9,27 @@ service géré. Le déploiement, TLS, le durcissement, les sauvegardes, les mise
 contrôle d'accès vous incombent. Voir [Accueil](Home-fr) pour l'usage prévu et le périmètre
 complets.
 
+### ISMS Builder est-il un outil GRC ?
+
+Oui. Outre le cœur SMSI (politiques, DdA, risques, actifs, mesures), il couvre la gouvernance
+(revues de direction, accusés de lecture des politiques, programmes d'audit), les risques (registre
+des risques, BIA, fournisseurs) et la conformité (plusieurs référentiels avec renvois, RGPD, délais
+de notification NIS2, preuves d'audit). La 1.85 (bêta) ajoute NIST CSF 2.0, la HIPAA Security Rule
+et un journal d'audit détectant les manipulations.
+
+### ISMS Builder est-il multi-clients (multi-tenant) ?
+
+Pas pour l'instant. Une installation sert une organisation ; une structure de groupe (holding et
+filiales) se représente avec les *Entités*. Plusieurs organisations — par exemple les clients d'un
+consultant — fonctionnent dans des instances séparées, p. ex. un conteneur Docker avec son propre
+répertoire de données chacun.
+
+### Puis-je travailler hors ligne, p. ex. en déplacement ?
+
+Oui, avec l'application Android : elle fonctionne hors ligne et se synchronise avec le serveur par
+Wi-Fi ou par un fichier d'échange (synchronisation mobile, nécessite `STORAGE_BACKEND=json`).
+L'application n'est pas encore publiée.
+
 ### ISMS Builder remplace-t-il une certification ou un conseil juridique ?
 
 Non. L'outil aide à organiser et à documenter le travail vers ISO 27001, NIS2, RGPD et BSI

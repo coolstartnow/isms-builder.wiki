@@ -8,6 +8,26 @@ Nem. Az ISMS Builder kizárólag saját üzemeltetésű — nincs felhő, nincs 
 szolgáltatás. A telepítés, a TLS, a rendszerkeményítés, a mentések, a frissítések és a
 hozzáférés-kezelés az Ön feladata. A teljes rendeltetést és hatókört lásd a [Kezdőlapon](Home-hu).
 
+### GRC-eszköz az ISMS Builder?
+
+Igen. Az ISMS-magon (szabályzatok, SoA, kockázatok, eszközök, intézkedések) túl lefedi az
+irányítást (vezetőségi átvizsgálások, szabályzat-tudomásulvételek, auditprogramok), a kockázatot
+(kockázatnyilvántartás, BIA, beszállítók) és a megfelelést (több keretrendszer
+kereszthivatkozásokkal, GDPR, NIS2 bejelentési határidők, auditbizonyítékok). Az 1.85 (béta) a
+NIST CSF 2.0-t, a HIPAA Security Rule-t és egy manipulációt felismerő auditnaplót hoz.
+
+### Több bérlős (multi-tenant) az ISMS Builder?
+
+Jelenleg nem. Egy telepítés egy szervezetet szolgál ki; a vállalatcsoport szerkezetét (holding és
+leányvállalatok) a *Szervezeti egységek* képezik le. Több szervezet — például egy tanácsadó ügyfelei —
+külön példányokban fut, pl. mindegyik saját adatkönyvtárral rendelkező Docker-konténerben.
+
+### Dolgozhatok offline, például utazás közben?
+
+Igen, az Android-alkalmazással: offline működik, és Wi-Fi-n vagy fájlcsomagon keresztül
+szinkronizál a szerverrel (mobil szinkron, `STORAGE_BACKEND=json` szükséges). Az alkalmazás még
+nincs nyilvánosan kiadva.
+
 ### Az ISMS Builder helyettesíti a tanúsítást vagy a jogi tanácsadást?
 
 Nem. Az eszköz az ISO 27001, a NIS2, a GDPR és a BSI IT-Grundschutz felé vezető munka

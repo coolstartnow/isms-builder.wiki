@@ -104,6 +104,13 @@ De volledige, onderling verwijzende lijst van **alle** omgevingsvariabelen die d
 [`.env.example`](https://github.com/coolstartnow/isms-builder/blob/main/.env.example) in de
 repository.
 
+### Nieuw met 1.85 (bèta)
+
+Nieuwe, optionele variabelen: `AI_PROVIDER`, `NETBOX_TOKEN`, `AUDIT_HMAC_KEY` / `AUDIT_HMAC_KEY_FILE`
+(sleutel van de bewijsbescherming buiten de gegevensmap), `AUDIT_LOG_MAX`,
+`API_TOKEN_RATE_PER_MIN`. **Behoud het datavolume**, ook met PostgreSQL of MariaDB: API-tokens,
+webhooks, logo, sync-accounts en sessies staan altijd in `DATA_DIR`.
+
 ## Hoe wordt het databaseschema aangemaakt?
 
 Noch `postgres:17` noch `mariadb:11` weet iets van dit project — het zijn generieke, lege

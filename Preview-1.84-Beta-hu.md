@@ -1,12 +1,10 @@
-# Előzetes: újdonságok az 1.84-es verzióban (béta)
+# Újdonságok az 1.84-es verzióban
 
 *🇩🇪 [Deutsch](Vorschau-1.84-Beta) · 🇬🇧 [English](Preview-1.84-Beta-en) · 🇫🇷 [Français](Preview-1.84-Beta-fr) · 🇳🇱 [Nederlands](Preview-1.84-Beta-nl) · 🇭🇺 Magyar · 🇪🇪 [Eesti](Preview-1.84-Beta-et)*
 
-> **Állapot: 2026. november 2. — fejlesztői verzió: `1.84.0-beta.35`. Még nincs kiadva.**
-> Ez az oldal béta fejlesztés alatt álló funkciókat ír le. **Sem a közzétett Docker-képfájlban, sem
-> egyetlen kiadásban nem érhetők el**, és **nincs megjelenési dátum**. A terjedelem, az elnevezések
-> és a működés a kiadásig változhatnak. Éles használatra továbbra is a közzétett verzió érvényes
-> (lásd: [Docker](Docker-en)).
+> **Az 1.84.0-s verzióval jelent meg 2026. november 15-én.** Ez az oldal az `1.84.0-beta.35` fejlesztői
+> verzió (2026. november 2.) előzeteseként készült; a mérvadó a
+> [CHANGELOG](https://github.com/coolstartnow/isms-builder/blob/main/CHANGELOG.md). Jelenleg fejlesztés alatt: [Előzetes 1.85](Preview-1.85-Beta-hu).
 
 Minden szöveg és sablon testre szabandó javaslat — **nem jogi tanács**, és nem hivatalos
 ellenőrzőlista. A francia, holland, magyar és észt szakszövegek saját fordításaink; szakmai

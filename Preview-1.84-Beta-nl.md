@@ -1,12 +1,10 @@
-# Voorproefje: nieuw in versie 1.84 (bèta)
+# Nieuw in versie 1.84
 
 *🇩🇪 [Deutsch](Vorschau-1.84-Beta) · 🇬🇧 [English](Preview-1.84-Beta-en) · 🇫🇷 [Français](Preview-1.84-Beta-fr) · 🇳🇱 Nederlands · 🇭🇺 [Magyar](Preview-1.84-Beta-hu) · 🇪🇪 [Eesti](Preview-1.84-Beta-et)*
 
-> **Stand: 2 november 2026 — ontwikkelversie `1.84.0-beta.35`. Nog niet gepubliceerd.**
-> Deze pagina beschrijft functies die in bètaontwikkeling zijn. Ze zijn **niet beschikbaar in
-> het gepubliceerde Docker-image of in een release**, en er is **geen publicatiedatum**. Omvang,
-> namen en gedrag kunnen vóór de release nog veranderen. Voor productiegebruik geldt nog steeds
-> de gepubliceerde versie (zie [Docker](Docker-en)).
+> **Gepubliceerd met versie 1.84.0 op 15 november 2026.** Deze pagina is geschreven als voorproefje van
+> ontwikkelversie `1.84.0-beta.35` (2 november 2026); de
+> [CHANGELOG](https://github.com/coolstartnow/isms-builder/blob/main/CHANGELOG.md) is leidend. Nu in ontwikkeling: [Voorproefje 1.85](Preview-1.85-Beta-nl).
 
 Alle teksten en sjablonen zijn voorstellen om aan te passen — **geen juridisch advies** en geen
 officiële controlelijsten. Vakteksten in het Frans, Nederlands, Hongaars en Ests zijn eigen
