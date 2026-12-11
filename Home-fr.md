@@ -14,6 +14,15 @@ entre eux.
 > Conçu pour les PME, les équipes informatiques et les consultants qui ont besoin d'un véritable
 > outil GRC/SMSI sans contrat de fournisseur à cinq chiffres.
 
+> **Version de sécurité 1.84.1 – veuillez mettre à jour.** La 1.84.1 n’est **pas une version fonctionnelle** : elle
+> corrige des failles de sécurité ([avis de sécurité](https://github.com/coolstartnow/isms-builder/security/advisories)) et d’autres faiblesses (limitation du signalement public
+> d’incidents, pas de données de démonstration en production, liens fournisseurs expirés) et apporte une mise à jour sûre (`update.sh`). Les nouvelles fonctions viendront avec
+> la prochaine version fonctionnelle. **Mettez à jour uniquement avec `update.sh` ou via Docker
+> (`docker compose pull && docker compose up -d`)** – n’extrayez jamais un ZIP du code source sur l’application et
+> n’utilisez pas `git pull`, sinon des fichiers de démonstration écrasent vos données. Guide :
+> [Mise à jour (à partir de la 1.84.1)](https://github.com/coolstartnow/isms-builder/blob/main/docs/module-update.fr.md) ·
+> [Version 1.84.1](https://github.com/coolstartnow/isms-builder/releases/tag/v1.84.1)
+
 > **Avec la 1.85 (bêta) :** authentification unique et LDAP, jetons d'API et webhooks, synchronisation
 > NetBox, interface d'IA locale au choix, journal d'audit détectant les manipulations et nouveaux
 > catalogues de mesures — voir **[Aperçu 1.85](Preview-1.85-Beta-fr)**.
@@ -48,6 +57,18 @@ s'agirait d'un produit commercial déguisé.
 - **[Aperçu : nouveautés de la version 1.85 (bêta)](Preview-1.85-Beta-fr)** — fonctions en
   développement bêta, pas encore publiées
 - **[Nouveautés de la version 1.84](Preview-1.84-Beta-fr)** — publiée le 15 novembre 2026
+
+## Projets associés
+
+- **[NIS2 Quick-Check](https://github.com/coolstartnow/nis2-quickcheck)** — autodiagnostic NIS2 gratuit (10 domaines × 5 questions,
+  les 27 États membres, les 24 langues officielles de l’UE), entièrement dans le navigateur.
+- **[CRA-Check](https://coolstartnow.github.io/CRA-Check/?lang=fr)** ([code source](https://github.com/coolstartnow/CRA-Check)) —
+  première évaluation gratuite au titre du **Cyber Resilience Act** (règlement (UE) 2024/2847) : jusqu’à 11 questions sur le champ
+  d’application, les exemptions, le rôle et la classe de produit, avec la procédure d’évaluation de la conformité, les obligations
+  par rôle et les échéances. Un seul fichier HTML, utilisable hors ligne, sans suivi, dans les 24 langues officielles de l’UE.
+  Pas un conseil juridique.
+
+Les deux sont autonomes, ne font pas partie d’ISMS Builder et ne sont pas nécessaires pour l’utiliser.
 
 ## Liens externes importants
 

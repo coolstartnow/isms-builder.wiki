@@ -14,6 +14,15 @@ a köztük lévő kereszthivatkozásokkal.
 > Kis- és középvállalkozásoknak, informatikai csapatoknak és tanácsadóknak készült, akiknek valódi
 > GRC/ISMS-eszközre van szükségük ötjegyű szállítói szerződés nélkül.
 
+> **1.84.1 biztonsági kiadás – kérjük, frissítsen.** Az 1.84.1 **nem funkcionális kiadás**: biztonsági hibákat javít
+> ([biztonsági közlemények](https://github.com/coolstartnow/isms-builder/security/advisories)) és további gyengeségeket (a nyilvános incidensbejelentés korlátozása, nincs demóadat éles
+> üzemben, lejárt beszállítói hivatkozások),
+> és biztonságos frissítési utat hoz (`update.sh`). Az új funkciók a következő funkcionális kiadással érkeznek.
+> **Csak az `update.sh`-val vagy Dockerrel frissítsen (`docker compose pull && docker compose up -d`)** – soha ne
+> csomagoljon ki forráskód-ZIP-et az alkalmazás fölé, és ne használja a `git pull` parancsot, különben demófájlok írják
+> felül az adatait. Útmutató: [Frissítés (1.84.1-től)](https://github.com/coolstartnow/isms-builder/blob/main/docs/module-update.hu.md) ·
+> [1.84.1 kiadás](https://github.com/coolstartnow/isms-builder/releases/tag/v1.84.1)
+
 > **Az 1.85-tel (béta):** egyszeri bejelentkezés és LDAP, API-tokenek és webhookok, NetBox-szinkron,
 > választható helyi MI-felület, manipulációt felismerő auditnapló és új kontrollkatalógusok —
 > lásd: **[Előzetes 1.85](Preview-1.85-Beta-hu)**.
@@ -48,6 +57,18 @@ termék volna.
 - **[Előzetes: újdonságok az 1.85-ös verzióban (béta)](Preview-1.85-Beta-hu)** — béta
   fejlesztés alatt álló funkciók, még nincsenek kiadva
 - **[Újdonságok az 1.84-es verzióban](Preview-1.84-Beta-hu)** — megjelent 2026. november 15-én
+
+## Kapcsolódó projektek
+
+- **[NIS2 Quick-Check](https://github.com/coolstartnow/nis2-quickcheck)** — ingyenes NIS2-önellenőrzés (10 terület × 5 kérdés,
+  mind a 27 tagállam, mind a 24 hivatalos uniós nyelv), teljesen a böngészőben fut.
+- **[CRA-Check](https://coolstartnow.github.io/CRA-Check/?lang=hu)** ([forráskód](https://github.com/coolstartnow/CRA-Check)) —
+  ingyenes előzetes értékelés a **kiberrezilienciáról szóló jogszabályhoz** (Cyber Resilience Act, (EU) 2024/2847 rendelet):
+  legfeljebb 11 kérdés a hatályról, a kivételekről, a szerepkörről és a termékosztályról, megfelelőségértékelési eljárással,
+  szerepkörönkénti kötelezettségekkel és határidőkkel. Egyetlen HTML-fájl, offline is használható, nyomkövetés nélkül, mind a
+  24 hivatalos uniós nyelven. Nem jogi tanácsadás.
+
+Mindkettő önálló, nem része az ISMS Buildernek, és a használatához nem szükséges.
 
 ## Fontos külső hivatkozások
 

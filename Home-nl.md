@@ -13,6 +13,14 @@ Rule (met 1.85, in bèta), met kruisverwijzingen ertussen.
 > Ontworpen voor mkb, IT-teams en consultants die een echt GRC-/ISMS-hulpmiddel nodig hebben zonder
 > leverancierscontract van vijf cijfers.
 
+> **Beveiligingsrelease 1.84.1 – werk bij.** 1.84.1 is **geen functionele release**: het verhelpt
+> beveiligingslekken ([advisories](https://github.com/coolstartnow/isms-builder/security/advisories)) en verdere zwakke plekken (rem op de openbare incidentmelding, geen demogegevens
+> in productie, verlopen leverancierslinks) en brengt een veilige updateweg (`update.sh`). Nieuwe functies komen met de volgende functionele
+> release. **Werk alleen bij met `update.sh` of via Docker (`docker compose pull && docker compose up -d`)** – pak nooit
+> een broncode-ZIP uit over de applicatie en gebruik geen `git pull`, anders overschrijven demobestanden uw gegevens.
+> Handleiding: [Bijwerken (vanaf 1.84.1)](https://github.com/coolstartnow/isms-builder/blob/main/docs/module-update.nl.md) ·
+> [Release 1.84.1](https://github.com/coolstartnow/isms-builder/releases/tag/v1.84.1)
+
 > **Met 1.85 (bèta):** single sign-on en LDAP, API-tokens en webhooks, NetBox-synchronisatie, een
 > te kiezen lokale AI-interface, een auditlog dat manipulatie detecteert en nieuwe control-catalogi —
 > zie **[Voorproefje 1.85](Preview-1.85-Beta-nl)**.
@@ -47,6 +55,17 @@ product zou zijn.
 - **[Voorproefje: nieuw in versie 1.85 (bèta)](Preview-1.85-Beta-nl)** — functies in
   bètaontwikkeling, nog niet gepubliceerd
 - **[Nieuw in versie 1.84](Preview-1.84-Beta-nl)** — gepubliceerd op 15 november 2026
+
+## Verwante projecten
+
+- **[NIS2 Quick-Check](https://github.com/coolstartnow/nis2-quickcheck)** — gratis NIS2-zelftest (10 domeinen × 5 vragen,
+  alle 27 lidstaten, alle 24 officiële EU-talen), draait volledig in de browser.
+- **[CRA-Check](https://coolstartnow.github.io/CRA-Check/?lang=nl)** ([broncode](https://github.com/coolstartnow/CRA-Check)) —
+  gratis eerste inschatting voor de **Cyber Resilience Act** (Verordening (EU) 2024/2847): tot 11 vragen over toepassingsgebied,
+  uitzonderingen, rol en productklasse, met conformiteitsbeoordelingsprocedure, plichten per rol en termijnen. Eén HTML-bestand,
+  offline bruikbaar, geen tracking, alle 24 officiële EU-talen. Geen juridisch advies.
+
+Beide zijn zelfstandig, geen onderdeel van ISMS Builder en niet nodig om het te gebruiken.
 
 ## Belangrijke externe links
 
